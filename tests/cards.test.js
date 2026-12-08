@@ -41,9 +41,14 @@ const e1 = ev("x", "Vendor demo", {
 app = makeApp({ events: [e1], props: PASS });
 app.call(`buildEventCard_(${JSON.stringify(e1)})`);
 const headers = app.cards.headers();
+assert.strictEqual(
+  headers[0],
+  "DETAILS",
+  "details first: " + headers.join(", "),
+);
 assert.ok(
-  headers[0].startsWith("KEY ATTENDEES"),
-  "attendees first: " + headers.join(", "),
+  headers[1].startsWith("KEY ATTENDEES"),
+  "attendees next: " + headers.join(", "),
 );
 assert.ok(headers.includes("CAMPUS ACCESS"));
 assert.ok(
@@ -169,4 +174,143 @@ app.call("onHomepage()");
 assert.ok(!app.cards.texts().includes("AGENDA"), "no agenda on an empty day");
 assert.ok(app.cards.texts().some((t) => /No meetings today/.test(t)));
 app.call("handleHomeRules()");
+// Event details helpers
+const j = (v) => JSON.stringify(v);
+assert.strictEqual(
+  app.call(
+    `durationLabel_("2026-12-10T09:00:00+08:00","2026-12-10T09:45:00+08:00")`,
+  ),
+  "45 min",
+);
+assert.strictEqual(
+  app.call(
+    `durationLabel_("2026-12-10T09:00:00+08:00","2026-12-10T10:00:00+08:00")`,
+  ),
+  "1 h",
+);
+assert.strictEqual(
+  app.call(
+    `durationLabel_("2026-12-10T09:00:00+08:00","2026-12-10T10:30:00+08:00")`,
+  ),
+  "1 h 30 min",
+);
+assert.strictEqual(app.call(`durationLabel_(undefined, undefined)`), "");
+assert.strictEqual(
+  app.call(
+    `durationLabel_("2026-12-10T10:00:00+08:00","2026-12-10T09:00:00+08:00")`,
+  ),
+  "",
+);
+assert.strictEqual(
+  app.call(
+    `guestSummary_(${j([
+      me,
+      guest("a@example.com"),
+      guest("b@example.com", { responseStatus: "declined" }),
+      guest("c@example.com", { responseStatus: "needsAction" }),
+      guest("d@example.com", { responseStatus: "tentative" }),
+      guest("room@example.com", { resource: true }),
+    ])})`,
+  ),
+  "4 guests · 1 accepted · 1 declined · 2 awaiting",
+);
+assert.strictEqual(app.call(`guestSummary_(${j([me])})`), "");
+assert.strictEqual(
+  app.call(`guestSummary_(${j([me, guest("a@example.com")])})`),
+  "1 guest · 1 accepted",
+);
+assert.strictEqual(
+  app.call(`joinUrl_(${j({ hangoutLink: "https://meet.example.org/abc" })})`),
+  "https://meet.example.org/abc",
+);
+assert.strictEqual(
+  app.call(
+    `joinUrl_(${j({
+      conferenceData: {
+        entryPoints: [
+          { entryPointType: "phone", uri: "tel:123" },
+          { entryPointType: "video", uri: "https://video.example.org/x" },
+        ],
+      },
+    })})`,
+  ),
+  "https://video.example.org/x",
+);
+assert.strictEqual(
+  app.call(`joinUrl_(${j({ hangoutLink: "javascript:alert(1)" })})`),
+  "",
+  "only https links",
+);
+assert.strictEqual(app.call(`joinUrl_(${j({})})`), "");
+const base = ev("m", "Main", {
+  start: { dateTime: "2026-12-10T09:00:00+08:00" },
+  end: { dateTime: "2026-12-10T10:00:00+08:00" },
+});
+const clash = app.call(
+  `overlapping_(${j(base)}, ${j([
+    base,
+    ev("o1", "Overlaps", {
+      start: { dateTime: "2026-12-10T09:30:00+08:00" },
+      end: { dateTime: "2026-12-10T10:30:00+08:00" },
+    }),
+    ev("o2", "Touches only", {
+      start: { dateTime: "2026-12-10T10:00:00+08:00" },
+      end: { dateTime: "2026-12-10T11:00:00+08:00" },
+    }),
+    ev("o3", "Free", {
+      transparency: "transparent",
+      start: { dateTime: "2026-12-10T09:15:00+08:00" },
+      end: { dateTime: "2026-12-10T09:45:00+08:00" },
+    }),
+    ev("o4", "Declined", {
+      attendees: [{ self: true, responseStatus: "declined" }],
+      start: { dateTime: "2026-12-10T09:15:00+08:00" },
+      end: { dateTime: "2026-12-10T09:45:00+08:00" },
+    }),
+    ev("o5", "Cancelled", {
+      status: "cancelled",
+      start: { dateTime: "2026-12-10T09:15:00+08:00" },
+      end: { dateTime: "2026-12-10T09:45:00+08:00" },
+    }),
+  ])})`,
+);
+assert.deepStrictEqual(
+  clash.map((c) => c.summary),
+  ["Overlaps"],
+);
+
+// Event panel shows details, a clash warning, a join button and location
+const e4 = ev("d1", "Design review", {
+  location: "Room 1",
+  hangoutLink: "https://meet.example.org/abc",
+  attendees: [me, guest("a@example.org")],
+});
+const other = ev("d2", "Another meeting", {
+  start: { dateTime: "2026-12-10T09:30:00+08:00" },
+  end: { dateTime: "2026-12-10T10:30:00+08:00" },
+});
+app = makeApp({ events: [e4, other], props: PASS });
+app.call(`buildEventCard_(${j(e4)})`);
+texts = app.cards.texts();
+assert.ok(texts.includes("DETAILS"));
+assert.ok(texts.some((t) => /1 guest · 1 accepted/.test(t)));
+assert.ok(
+  texts.some((t) => /CLASHES WITH/.test(t)) &&
+    texts.includes("Another meeting"),
+);
+assert.ok(texts.includes("Room 1"));
+assert.ok(
+  app.cards.log.some(
+    (l) => l.call === "setUrl" && l.args[0] === "https://meet.example.org/abc",
+  ),
+);
+
+// All-day event with nothing else still builds a Details row
+const e5 = ev("d3", "Holiday", {
+  start: { date: "2026-12-25" },
+  end: { date: "2026-12-26" },
+});
+app = makeApp({ events: [e5] });
+app.call(`buildEventCard_(${j(e5)})`);
+assert.ok(app.cards.texts().includes("All day"));
 console.log("cards ok");
