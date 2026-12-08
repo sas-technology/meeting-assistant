@@ -9,9 +9,9 @@ const events = [
   ev("d", "Team meeting", {
     attendees: [{ self: true, responseStatus: "declined" }],
   }),
-  ev("e1", "Weekly Jamie check in", { recurringEventId: "s1" }),
-  ev("e2", "Weekly Jamie check in", { recurringEventId: "s1" }),
-  ev("s1", "Weekly Jamie check in", { recurrence: ["RRULE:FREQ=WEEKLY"] }),
+  ev("e1", "Weekly 1:1 check in", { recurringEventId: "s1" }),
+  ev("e2", "Weekly 1:1 check in", { recurringEventId: "s1" }),
+  ev("s1", "Weekly 1:1 check in", { recurrence: ["RRULE:FREQ=WEEKLY"] }),
   ev("w", "Office", { eventType: "workingLocation" }),
 ];
 

@@ -41,7 +41,7 @@ Read `README.md` for features and layout, `AGENTS.md` for the org rules.
 
 SAS design system via the kit's tokens: SAS Blue `#001e5f` (primary, filled buttons),
 SAS Red `#ab162b` (needs attention), muted `#5a5b5f`. Calendar colours: Leadership = Blueberry,
-Toddle = Tomato, Projects = Banana, Team & THC = Peacock, Vendors = Sage, PD = Lavender,
+Learning platforms = Tomato, Projects = Banana, Team meetings = Peacock, Vendors = Sage, PD = Lavender,
 Social = Flamingo, Personal/OOO + declined = Graphite. Calendar's colour labels were renamed
 to match (only these 8 exist).
 
