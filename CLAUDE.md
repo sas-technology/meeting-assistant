@@ -54,6 +54,10 @@ to match (only these 8 exist).
 - One CHANGELOG entry per version (`npm run bump` writes it). Cut a release once the PRs are merged to `main`.
 - After every release, push to Apps Script: `npm run release` (tests, `clasp push`, then a numbered
   Apps Script version named `v<package.json version>`). Run it from an up-to-date `main`.
+- `npm run release` uses `clasp push --force`. Without it, clasp silently skips a push that changes
+  the manifest ("Skipping push") and still saves a version of the old remote code: Apps Script
+  version 3 (labelled v0.12.0) is such a stale copy; use version 4. Check that the output says
+  "Pushed N files".
 - Merge only through the merge queue (squash, auto-merge once green); never `--admin`.
 
 ## Next up

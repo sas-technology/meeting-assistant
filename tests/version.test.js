@@ -28,4 +28,10 @@ assert.strictEqual(
   body("CHANGELOG.md"),
   "docs/changelog.md out of step with CHANGELOG.md (use npm run bump)",
 );
+// clasp skips a push that changes the manifest unless forced, and still saves a version of the old
+// remote code. The release script must force the push.
+assert.ok(
+  /clasp push --force && clasp version/.test(pkg.scripts.release),
+  "npm run release must use clasp push --force before clasp version",
+);
 console.log("version ok v" + v);
