@@ -64,6 +64,15 @@ function listRange_(start, end) {
   return items;
 }
 
+/** One page of event instances in a range (for step-by-step recolouring). */
+function listPage_(start, end, pageToken, size) {
+  const res = Calendar.Events.list(CAL_ID, {
+    timeMin: start.toISOString(), timeMax: end.toISOString(),
+    singleEvents: true, maxResults: size || 120, pageToken: pageToken || undefined,
+  });
+  return { items: res.items || [], nextPageToken: res.nextPageToken || '' };
+}
+
 /**
  * Only the events that changed since the last run, using Calendar's sync token.
  * The first run (or an expired token) looks back 7 days and stores a fresh token.
@@ -144,6 +153,7 @@ const AUTO_HANDLERS = ['colourNewEvents'];
 
 /** Colour on every calendar change, plus a 6am daily safety net. */
 function installTriggers() {
+  cleanUpOldTriggers_();
   removeTriggers();
   ScriptApp.newTrigger('colourNewEvents').forUserCalendar(Session.getActiveUser().getEmail()).onEventUpdated().create();
   ScriptApp.newTrigger('colourNewEvents').timeBased().everyDays(1).atHour(6).create();
@@ -160,15 +170,23 @@ function automationOn_() {
   return ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'colourNewEvents');
 }
 
-/** Runs a function once in the background, a few seconds from now (card actions time out at 30s). */
-function runInBackground_(fn) {
-  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === fn).forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger(fn).timeBased().after(5 * 1000).create();
+/**
+ * One step of "Recolour events": a page of events from 1 July onwards, recoloured.
+ * Add-ons get one time-based trigger (the daily check) and 30 seconds per click,
+ * so the menu runs this in steps with a Continue button.
+ */
+function recolourStep_(pageToken) {
+  const end = new Date(); end.setFullYear(end.getFullYear() + 1);
+  const page = listPage_(schoolYearStart_(), end, pageToken, 120);
+  const result = colourEvents_(page.items, true);
+  return { scanned: result.scanned, changed: result.changed, unmatched: result.unmatched.length, next: page.nextPageToken };
 }
 
-function recolourJob() {
-  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'recolourJob').forEach(t => ScriptApp.deleteTrigger(t));
-  backfillSchoolYear();
+/** Clears any leftover one-off triggers from older versions (they used up the time-based quota). */
+function cleanUpOldTriggers_() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'recolourJob')
+    .forEach(t => ScriptApp.deleteTrigger(t));
 }
 
 /** See or clear the titles you've overridden from the add-on. */

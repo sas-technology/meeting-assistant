@@ -10,7 +10,7 @@
  * Colours are personal: attendees never see them, and no notifications are sent.
  */
 
-const APP_VERSION = '0.3.0'; // kept in step with package.json by tools/bump.js
+const APP_VERSION = '0.3.1'; // kept in step with package.json by tools/bump.js
 
 // ───────────────────────── SAS theme (from sas-apps-script-kit tokens.css) ─────────────────────────
 // Cards can't load CSS or fonts, so only the colour tokens carry over.

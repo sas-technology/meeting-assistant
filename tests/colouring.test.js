@@ -65,3 +65,19 @@ assert.strictEqual(app.triggers.length, 0);
 // School year starts 1 July
 assert.strictEqual(app.call(`schoolYearStart_(new Date("2027-03-01T00:00:00Z")).toISOString()`), "2026-06-30T16:00:00.000Z");
 console.log("colouring ok");
+
+// Recolour in steps (add-ons can't run it in the background): pages until there's no next token
+{
+  const { makeApp, ev } = require("./sandbox");
+  const app = makeApp({ events: [ev("p1", "Toddle standup", { start: { dateTime: "2099-01-01T09:00:00+08:00" } })] });
+  const step = app.call(`recolourStep_("")`);
+  assert.strictEqual(step.changed, 1);
+  assert.strictEqual(step.next, "");
+  // menu + Start/Continue cards build, and old one-off triggers get cleaned up
+  app.triggers.push({ getHandlerFunction: () => "recolourJob" });
+  app.call("menuRecolour()");
+  assert.strictEqual(app.triggers.length, 0, "leftover recolourJob trigger removed");
+  app.call(`handleRecolourStep({ parameters: { token: "", scanned: "0", changed: "0", unmatched: "0" } })`);
+  assert.ok(app.props.lastRun, "last run recorded when finished");
+}
+console.log("recolour steps ok");

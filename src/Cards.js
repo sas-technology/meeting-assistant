@@ -382,10 +382,46 @@ function buildLegendSection_() {
 // ───────────────────────── Menu (⋮ in the add-on header) ─────────────────────────
 
 function menuRecolour() {
-  runInBackground_('recolourJob');
-  return universalCard_(resultCard_('Recolouring events',
-    'Everything from 1 July onwards is being recoloured in the background. ' +
-    'It takes a minute or two. Open <b>About</b> from the menu to see the result.', 'sync'));
+  cleanUpOldTriggers_();
+  return universalCard_(buildRecolourCard_(null));
+}
+
+/** Progress card for "Recolour events". `progress` is null before the first step. */
+function buildRecolourCard_(progress) {
+  const section = CardService.newCardSection().setHeader(kicker_('Recolour events'));
+  if (!progress) {
+    section.addWidget(CardService.newTextParagraph().setText(muted_(
+      'Recolours everything from 1 July onwards to the current categories, replacing existing colours. ' +
+      'Remembered titles are kept. It runs in steps of about 120 events.')));
+    section.addWidget(CardService.newButtonSet().addButton(primaryButton_('Start', action_('handleRecolourStep', { token: '', scanned: '0', changed: '0', unmatched: '0' }))));
+  } else {
+    const done = !progress.next;
+    section.addWidget(CardService.newDecoratedText().setWrapText(true)
+      .setText('<b>' + font_(done ? 'Done' : 'In progress…', done ? THEME.accent : THEME.accent2) + '</b>')
+      .setBottomLabel(progress.changed + ' recoloured · ' + progress.scanned + ' checked' + (progress.unmatched ? ' · ' + progress.unmatched + ' with no rule' : ''))
+      .setStartIcon(icon_(done ? 'check_circle' : 'sync')));
+    if (!done) {
+      section.addWidget(CardService.newButtonSet().addButton(primaryButton_('Continue', action_('handleRecolourStep', {
+        token: progress.next, scanned: String(progress.scanned), changed: String(progress.changed), unmatched: String(progress.unmatched),
+      }))));
+    }
+  }
+  return CardService.newCardBuilder().setHeader(header_('Meeting Assistant', 'v' + APP_VERSION)).addSection(section).build();
+}
+
+function handleRecolourStep(e) {
+  const p = params_(e);
+  const step = recolourStep_(p.token);
+  const progress = {
+    scanned: Number(p.scanned || 0) + step.scanned,
+    changed: Number(p.changed || 0) + step.changed,
+    unmatched: Number(p.unmatched || 0) + step.unmatched,
+    next: step.next,
+  };
+  if (!progress.next) saveLastRun_('Recolour all', { scanned: progress.scanned, changed: progress.changed, unmatched: new Array(progress.unmatched) });
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().updateCard(buildRecolourCard_(progress)))
+    .build();
 }
 
 function menuColourNew() {
