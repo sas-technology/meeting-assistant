@@ -159,6 +159,35 @@ app = makeApp({
 });
 assert.strictEqual(app.call("getForecast_()"), null);
 
+// A missing permission is reported, not hidden
+app = makeApp({
+  fetch: () => {
+    throw new Error("You do not have permission to call UrlFetchApp.fetch");
+  },
+});
+app.call("!!buildWeatherSection_(" + NOW + ")");
+assert.ok(
+  app.cards.texts().some((t) => /re-install the add-on/.test(t)),
+  "permission problem shown: " + app.cards.texts().join(" | "),
+);
+app = makeApp({ fetch: okFetch });
+app.call(`handleSaveSettings(${j(form("Nowhere", "C", true))})`);
+app = makeApp({
+  fetch: (url) =>
+    url.includes("geocoding-api")
+      ? { code: 200, body: "{}" }
+      : { code: 500, body: "" },
+  props: { weatherCity: "Nowhere" },
+});
+app.call("!!buildWeatherSection_(" + NOW + ")");
+assert.ok(
+  app.cards.texts().some((t) => /Couldn't find your home city/.test(t)),
+);
+app = makeApp({ fetch: () => ({ code: 500, body: "oops" }) });
+app.call("!!buildWeatherSection_(" + NOW + ")");
+assert.ok(app.cards.texts().some((t) => /didn't answer/.test(t)));
+app.call("handleOpenSettings()");
+
 // Weather off: nothing is sent at all
 app = makeApp({ fetch: okFetch, props: { weatherOn: "0" } });
 assert.strictEqual(app.call("getForecast_()"), null);

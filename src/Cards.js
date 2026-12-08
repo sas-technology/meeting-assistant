@@ -1043,10 +1043,11 @@ function rainText_(pct) {
 
 /** Home: how it is now, today's high and low, and the chance of rain; null when weather is off or unavailable. */
 function buildWeatherSection_(now) {
+  if (!weatherSettings_().on) return null;
   const fc = getForecast_();
-  if (!fc) return null;
+  if (!fc) return buildWeatherProblemSection_();
   const day = pickDay_(fc, now);
-  if (!fc.current && !day) return null;
+  if (!fc.current && !day) return buildWeatherProblemSection_();
   const code = fc.current ? fc.current.code : day.code;
   const headline = formatTemp_(
     fc.current ? fc.current.temp : day.max,
@@ -1070,6 +1071,28 @@ function buildWeatherSection_(now) {
     .addWidget(
       CardService.newTextParagraph().setText(muted_(WEATHER_ATTRIBUTION)),
     );
+}
+
+/** Home: says why weather is missing, with a button to Settings, instead of silently showing nothing. */
+function buildWeatherProblemSection_() {
+  return CardService.newCardSection()
+    .setHeader(kicker_("Weather"))
+    .addWidget(
+      CardService.newTextParagraph().setText(
+        font_(weatherProblemText_(weatherProblem_), THEME.accent2),
+      ),
+    )
+    .addWidget(
+      CardService.newButtonSet().addButton(
+        secondaryButton_("Open Settings", action_("handleOpenSettings")),
+      ),
+    );
+}
+
+function handleOpenSettings() {
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().pushCard(buildSettingsCard_()))
+    .build();
 }
 
 /** Event panel: the forecast for that event's hour (or day, if all day) at your home city; null outside the next 16 days. */
