@@ -1,7 +1,33 @@
 title: Meeting Assistant
 description: A Google Calendar add-on from SAS Technology & Innovation that colour-codes your calendar and explains each event.
-theme: jekyll-theme-minimal
-logo: /assets/meeting-assistant-128.png
-show_downloads: false
 exclude:
   - README.md
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: guide.md
+    values:
+      title: User guide
+  - scope:
+      path: rules.md
+    values:
+      title: Rules and categories
+  - scope:
+      path: marketplace.md
+    values:
+      title: Marketplace and IT setup
+  - scope:
+      path: development.md
+    values:
+      title: Development
+  - scope:
+      path: changelog.md
+    values:
+      title: Changelog
+  - scope:
+      path: privacy.md
+    values:
+      title: Privacy policy

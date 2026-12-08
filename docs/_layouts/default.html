@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
+    </title>
+    <meta name="description" content="{{ site.description }}" />
+    <link
+      rel="icon"
+      href="{{ '/assets/meeting-assistant-128.png' | relative_url }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <img
+            src="{{ '/assets/meeting-assistant-128.png' | relative_url }}"
+            alt=""
+            width="36"
+            height="36"
+          />
+          <span>Meeting Assistant</span>
+        </a>
+        <nav aria-label="Docs">
+          <a
+            href="{{ '/guide' | relative_url }}"
+            aria-current="{% if page.url contains '/guide' %}page{% else %}false{% endif %}"
+            >User guide</a
+          >
+          <a
+            href="{{ '/rules' | relative_url }}"
+            aria-current="{% if page.url contains '/rules' %}page{% else %}false{% endif %}"
+            >Rules</a
+          >
+          <a
+            href="{{ '/marketplace' | relative_url }}"
+            aria-current="{% if page.url contains '/marketplace' %}page{% else %}false{% endif %}"
+            >Setup</a
+          >
+          <a
+            href="{{ '/development' | relative_url }}"
+            aria-current="{% if page.url contains '/development' %}page{% else %}false{% endif %}"
+            >Development</a
+          >
+          <a
+            href="{{ '/changelog' | relative_url }}"
+            aria-current="{% if page.url contains '/changelog' %}page{% else %}false{% endif %}"
+            >Changelog</a
+          >
+          <a
+            href="{{ '/privacy' | relative_url }}"
+            aria-current="{% if page.url contains '/privacy' %}page{% else %}false{% endif %}"
+            >Privacy</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap{% if page.url == '/' %} home{% endif %}">
+      {% if page.url != '/' %}
+      <p class="crumb"><a href="{{ '/' | relative_url }}">Docs home</a></p>
+      {% endif %}
+      <article class="content">{{ content }}</article>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          Built by SAS Technology &amp; Innovation.
+          <a href="{{ '/privacy' | relative_url }}">Privacy policy</a> ·
+          <a href="{{ '/changelog' | relative_url }}">Changelog</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

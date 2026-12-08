@@ -1,0 +1,310 @@
+/* SAS design system: wireframe look. Tokens from the SAS design system; light theme only. */
+:root {
+  --color-bg: #f3f5fa;
+  --color-surface: #ffffff;
+  --color-surface-navy: #001e5f;
+  --color-on-dark: #ffffff;
+  --color-text: #1b2130;
+  --color-divider: rgba(27, 33, 48, 0.16);
+  --color-accent: #001e5f;
+  --color-accent-2: #ab162b;
+  --color-yellow: #fabc00;
+  --color-muted: #5a5b5f;
+  --font-heading: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --space-2: 6.8px;
+  --space-4: 13.6px;
+  --space-6: 20.4px;
+  --space-8: 27.2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--color-bg);
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+a {
+  color: var(--color-accent);
+}
+a:hover {
+  color: var(--color-accent-2);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+  background: var(--color-surface);
+  padding: var(--space-2) var(--space-4);
+  z-index: 10;
+}
+
+/* Header */
+.top {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-divider);
+}
+.top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1.04;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.brand img {
+  display: block;
+  border: 1px solid var(--color-divider);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+nav a {
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid transparent;
+}
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--color-accent-2);
+  border-bottom-color: var(--color-accent-2);
+}
+
+/* Content */
+main {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+.crumb {
+  font-size: 13px;
+  margin: 0 0 var(--space-4);
+}
+.content {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  padding: var(--space-8);
+}
+.home .content {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--color-accent);
+  margin: var(--space-8) 0 var(--space-4);
+}
+h1 {
+  font-size: 42px;
+  margin-top: 0;
+}
+h2 {
+  font-size: 32px;
+}
+h3 {
+  font-size: 25px;
+}
+p,
+ul,
+ol,
+table,
+pre,
+blockquote {
+  margin: 0 0 var(--space-4);
+}
+li {
+  margin-bottom: var(--space-2);
+}
+blockquote {
+  border: 1px solid var(--color-divider);
+  padding: var(--space-4) var(--space-6);
+  color: var(--color-muted);
+}
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-divider);
+}
+code {
+  padding: 1px 4px;
+}
+pre {
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+}
+th,
+td {
+  border: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--color-surface-navy);
+  color: var(--color-on-dark);
+  font-weight: 700;
+}
+
+/* Landing page: hero and blueprint cards */
+.hero {
+  background: var(--color-surface-navy);
+  color: var(--color-on-dark);
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+}
+.hero h1 {
+  color: var(--color-on-dark);
+  font-size: 56px;
+}
+.hero p {
+  max-width: 60ch;
+  font-size: 17px;
+}
+.hero a.btn {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  text-decoration: none;
+  padding: var(--space-2) var(--space-6);
+  background: var(--color-on-dark);
+  color: var(--color-accent);
+  border: 1px solid var(--color-on-dark);
+}
+.hero a.btn.ghost {
+  background: transparent;
+  color: var(--color-on-dark);
+  margin-left: var(--space-2);
+}
+.hero a.btn:hover {
+  background: var(--color-bg);
+  color: var(--color-accent-2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  padding: var(--space-6);
+}
+.card.accent {
+  border-color: var(--color-accent);
+}
+.card.accent-2 {
+  border-color: var(--color-accent-2);
+}
+.card .kicker {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-2);
+}
+.card h3 {
+  font-size: 25px;
+  margin: 0 0 var(--space-2);
+}
+.card p {
+  font-size: 13px;
+  margin: 0;
+}
+a.card {
+  display: block;
+  text-decoration: none;
+  color: var(--color-text);
+}
+a.card:hover {
+  border-color: var(--color-accent);
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+}
+.swatches span {
+  font-size: 12px;
+  border: 1px solid var(--color-divider);
+  padding: 2px var(--space-2);
+}
+
+/* Footer */
+.foot {
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.foot p {
+  margin: var(--space-4) 0;
+}
+
+@media (max-width: 600px) {
+  .content,
+  .hero {
+    padding: var(--space-6);
+  }
+  .hero h1 {
+    font-size: 42px;
+  }
+}
