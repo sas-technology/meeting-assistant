@@ -12,14 +12,14 @@ SAS Google Calendar add-on, built on the [sas-apps-script-kit](https://github.co
 
 ## Layout
 
-| Path | What |
-|---|---|
-| `src/Config.js` | Version, SAS theme tokens, Google colours, default categories + rules, rules Sheet |
-| `src/Categorise.js` | Title → category (remembered titles first, then rules) |
-| `src/Colouring.js` | Recolouring, incremental sync, triggers |
-| `src/Cards.js` | Homepage, event panel, menu cards |
-| `src/appsscript.json` | Manifest (scopes, menu, icon) |
-| `tests/` | Node tests on the kit's `test-mocks` sandbox (`as-mocks.js`) + Calendar/CardService fakes in `sandbox.js` |
+| Path                  | What                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| `src/Config.js`       | Version, SAS theme tokens, Google colours, default categories + rules, rules Sheet                        |
+| `src/Categorise.js`   | Title → category (remembered titles first, then rules)                                                    |
+| `src/Colouring.js`    | Recolouring, incremental sync, triggers                                                                   |
+| `src/Cards.js`        | Homepage, event panel, menu cards                                                                         |
+| `src/appsscript.json` | Manifest (scopes, menu, icon)                                                                             |
+| `tests/`              | Node tests on the kit's `test-mocks` sandbox (`as-mocks.js`) + Calendar/CardService fakes in `sandbox.js` |
 
 ## First time
 
