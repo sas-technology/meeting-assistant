@@ -44,4 +44,13 @@ fs.writeFileSync(
   clPath,
   `# Changelog\n\n- v${v} · ${today} · ${note.join(" ") || "—"}\n${prev}`,
 );
+// The docs site's changelog page is the same list, with the page's front matter
+const docsPath = path.join(root, "docs", "changelog.md");
+if (fs.existsSync(path.dirname(docsPath))) {
+  const list = fs.readFileSync(clPath, "utf8").replace(/^# Changelog\n\n?/, "");
+  fs.writeFileSync(
+    docsPath,
+    "---\n---\n\n# Changelog\n\n[Docs home](./)\n\n" + list,
+  );
+}
 console.log("v" + v);
