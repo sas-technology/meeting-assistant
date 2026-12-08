@@ -5,6 +5,7 @@
 
 [Docs home](./)
 
+- v0.11.0 · 2026-12-08 · Round colour dots like Google Calendar's in the agenda, colour key and load bar, in place of square blocks
 - v0.10.0 · 2026-12-08 · Docs site: custom Jekyll layout in the SAS look with a landing page, and a privacy policy page
 - v0.9.0 · 2026-12-08 · Docs site (GitHub Pages, Jekyll): user guide, rules and categories, Marketplace and IT setup, development notes, changelog
 - v0.8.0 · 2026-12-08 · Event panel details: time and length, location, join button, guest responses, clash warning
