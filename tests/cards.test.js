@@ -121,9 +121,9 @@ assert.strictEqual(
 assert.strictEqual(app.call("untilLabel_(60000*120, 60000*180, 0)"), "in 2 h");
 assert.strictEqual(app.call("untilLabel_(0, 1000, 5000)"), "ended");
 const bar = (m) => app.call(`loadBar_(${m})`);
-assert.strictEqual((bar(0).match(/▰/g) || []).length, 0);
-assert.strictEqual((bar(180).match(/▰/g) || []).length, 5);
-assert.strictEqual((bar(900).match(/▰/g) || []).length, 10, "capped at ten");
+assert.strictEqual((bar(0).match(/●/g) || []).length, 0);
+assert.strictEqual((bar(180).match(/●/g) || []).length, 5);
+assert.strictEqual((bar(900).match(/●/g) || []).length, 10, "capped at ten");
 assert.ok(bar(361).includes("#ab162b"), "red above six hours");
 assert.ok(bar(300).includes("#001e5f"), "blue at or below six hours");
 
@@ -313,4 +313,24 @@ const e5 = ev("d3", "Holiday", {
 app = makeApp({ events: [e5] });
 app.call(`buildEventCard_(${j(e5)})`);
 assert.ok(app.cards.texts().includes("All day"));
+// Colour swatches are round dots in the category's Google colour, never square blocks
+app = makeApp();
+assert.strictEqual(
+  app.call(`swatch_("Leadership & 1:1s")`),
+  '<font color="#3f51b5">●</font>',
+);
+assert.strictEqual(
+  app.call(`dot_("#5f6368")`),
+  '<font color="#5f6368">●</font>',
+);
+app.call("onHomepage()");
+app.call(`buildAboutCard_()`);
+assert.ok(
+  !app.cards.texts().some((t) => /[█▢▰▱]/.test(t)),
+  "no square blocks in any card text",
+);
+assert.ok(
+  app.cards.texts().some((t) => t.includes("●")),
+  "legend uses dots",
+);
 console.log("cards ok");

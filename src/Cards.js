@@ -11,9 +11,13 @@ function muted_(text) {
 function kicker_(text) {
   return text.toUpperCase();
 }
-/** A solid block in the category's colour (icons can't be tinted; text can). */
+/** A round dot in a colour, like Google Calendar's (icons can't be tinted; text can). */
+function dot_(hex) {
+  return font_("●", hex);
+}
+/** The round dot for a category's Calendar colour. */
 function swatch_(category) {
-  return font_("██", cats_()[category].hex);
+  return dot_(cats_()[category].hex);
 }
 
 function primaryButton_(label, action) {
@@ -135,8 +139,8 @@ function loadBar_(minutes) {
   const cells = Math.min(10, Math.round(minutes / 36));
   const hot = minutes > 360;
   return (
-    font_("▰".repeat(cells), hot ? THEME.accent2 : THEME.accent) +
-    font_("▱".repeat(10 - cells), THEME.muted)
+    font_("●".repeat(cells), hot ? THEME.accent2 : THEME.accent) +
+    font_("○".repeat(10 - cells), THEME.muted)
   );
 }
 
@@ -225,7 +229,7 @@ function buildAgendaSection_(load, now) {
     const cat = categoryOf_(ev);
     const past = new Date(ev.end.dateTime).getTime() <= now;
     const title = ev.summary || "Untitled";
-    const mark = cat && cats[cat] ? swatch_(cat) : font_("▢▢", THEME.accent2);
+    const mark = cat && cats[cat] ? swatch_(cat) : font_("○", THEME.accent2);
     const others = (ev.attendees || []).filter((a) => !a.self).length;
     section.addWidget(
       CardService.newDecoratedText()
@@ -1012,8 +1016,7 @@ function buildLegendSection_() {
   section.addWidget(
     CardService.newDecoratedText()
       .setText(
-        font_("██", GOOGLE_COLOURS[DECLINED_COLOUR].hex) +
-          "&nbsp;&nbsp;Declined",
+        dot_(GOOGLE_COLOURS[DECLINED_COLOUR].hex) + "&nbsp;&nbsp;Declined",
       )
       .setBottomLabel(DECLINED_COLOUR),
   );
