@@ -84,18 +84,226 @@ function simpleCard_(title, text) {
 // ───────────────────────── Homepage ─────────────────────────
 
 function onHomepage() {
-  return [
-    CardService.newCardBuilder()
-      .setHeader(
-        header_(
-          "Meeting Assistant",
-          "v" + APP_VERSION + " · open an event to see its details",
-        ),
+  const tz = Session.getScriptTimeZone();
+  const card = CardService.newCardBuilder().setHeader(
+    header_(
+      "Meeting Assistant",
+      Utilities.formatDate(new Date(), tz, "EEEE d MMMM"),
+    ),
+  );
+  let load = null;
+  try {
+    load = getTodayLoad_();
+  } catch (err) {
+    console.error("Today load failed", err);
+  }
+  if (load) {
+    card.addSection(buildGlanceSection_(load, Date.now()));
+    const agenda = buildAgendaSection_(load, Date.now());
+    if (agenda) card.addSection(agenda);
+  } else {
+    card.addSection(buildLoadSection_());
+  }
+  const todo = buildNeedsCategorySection_();
+  if (todo) card.addSection(todo);
+  card.addSection(buildLegendSection_());
+  card.setFixedFooter(
+    CardService.newFixedFooter()
+      .setPrimaryButton(
+        primaryButton_("Colour new events", action_("handleHomeColourNew")),
       )
-      .addSection(buildLoadSection_())
-      .addSection(buildLegendSection_())
-      .build(),
-  ];
+      .setSecondaryButton(
+        secondaryButton_("Rules sheet", action_("handleHomeRules")),
+      ),
+  );
+  return [card.build()];
+}
+
+/** Pure: "now", "in 25 min", "in 1 h 5 min" or "ended" for a meeting, from epoch milliseconds. */
+function untilLabel_(startMs, endMs, nowMs) {
+  if (nowMs >= endMs) return "ended";
+  if (nowMs >= startMs) return "now";
+  const mins = Math.max(1, Math.round((startMs - nowMs) / 60000));
+  if (mins < 60) return "in " + mins + " min";
+  const h = Math.floor(mins / 60),
+    m = mins % 60;
+  return "in " + h + " h" + (m ? " " + m + " min" : "");
+}
+
+/** Pure: a ten-cell bar for booked hours against a six-hour day. Red from six hours up. */
+function loadBar_(minutes) {
+  const cells = Math.min(10, Math.round(minutes / 36));
+  const hot = minutes > 360;
+  return (
+    font_("▰".repeat(cells), hot ? THEME.accent2 : THEME.accent) +
+    font_("▱".repeat(10 - cells), THEME.muted)
+  );
+}
+
+function timeLabel_(iso) {
+  return Utilities.formatDate(
+    new Date(iso),
+    Session.getScriptTimeZone(),
+    "h:mm a",
+  );
+}
+
+/** The category an event shows as: its colour in Calendar if it has one, otherwise what the rules say. */
+function categoryOf_(ev) {
+  return (ev.colorId && categoryForColor_(ev.colorId)) || categorise_(ev);
+}
+
+function buildGlanceSection_(load, now) {
+  const section = CardService.newCardSection().setHeader(kicker_("Today"));
+  const hours = (load.minutes / 60).toFixed(1);
+  const val = (v, hot) =>
+    "<b>" + font_(v, hot ? THEME.accent2 : THEME.accent) + "</b>";
+  section.addWidget(
+    CardService.newDecoratedText()
+      .setWrapText(true)
+      .setText(
+        val(String(load.count)) +
+          (load.count === 1 ? " meeting · " : " meetings · ") +
+          val(hours, load.minutes > 360) +
+          " h booked" +
+          (load.backToBack
+            ? " · " +
+              val(String(load.backToBack), load.backToBack >= 3) +
+              " back-to-back"
+            : ""),
+      )
+      .setStartIcon(icon_("event")),
+  );
+  section.addWidget(
+    CardService.newTextParagraph().setText(loadBar_(load.minutes)),
+  );
+  const current = load.meetings.find(
+    (ev) =>
+      new Date(ev.start.dateTime).getTime() <= now &&
+      new Date(ev.end.dateTime).getTime() > now,
+  );
+  const focus = current || load.next;
+  if (focus) {
+    const s = new Date(focus.start.dateTime).getTime();
+    const f = new Date(focus.end.dateTime).getTime();
+    section.addWidget(
+      CardService.newDecoratedText()
+        .setTopLabel(current ? "NOW" : "NEXT · " + untilLabel_(s, f, now))
+        .setText("<b>" + (focus.summary || "Untitled") + "</b>")
+        .setBottomLabel(
+          timeLabel_(focus.start.dateTime) +
+            " – " +
+            timeLabel_(focus.end.dateTime),
+        )
+        .setWrapText(true)
+        .setStartIcon(icon_(current ? "play_circle" : "schedule"))
+        .setOnClickAction(action_("openEventCard", { eventId: focus.id })),
+    );
+  } else if (load.count) {
+    section.addWidget(
+      CardService.newDecoratedText()
+        .setText(muted_("That's the last meeting of the day."))
+        .setStartIcon(icon_("check_circle")),
+    );
+  } else {
+    section.addWidget(
+      CardService.newDecoratedText()
+        .setText(muted_("No meetings today."))
+        .setStartIcon(icon_("check_circle")),
+    );
+  }
+  return section;
+}
+
+const AGENDA_MAX = 8;
+
+function buildAgendaSection_(load, now) {
+  if (!load.meetings.length) return null;
+  const section = CardService.newCardSection().setHeader(kicker_("Agenda"));
+  const cats = cats_();
+  load.meetings.slice(0, AGENDA_MAX).forEach((ev) => {
+    const cat = categoryOf_(ev);
+    const past = new Date(ev.end.dateTime).getTime() <= now;
+    const title = ev.summary || "Untitled";
+    const mark = cat && cats[cat] ? swatch_(cat) : font_("▢▢", THEME.accent2);
+    const others = (ev.attendees || []).filter((a) => !a.self).length;
+    section.addWidget(
+      CardService.newDecoratedText()
+        .setTopLabel(
+          timeLabel_(ev.start.dateTime) + " – " + timeLabel_(ev.end.dateTime),
+        )
+        .setText(mark + "&nbsp;&nbsp;" + (past ? muted_(title) : title))
+        .setBottomLabel(
+          (cat || "Needs a category") +
+            (others
+              ? " · " + others + (others === 1 ? " other" : " others")
+              : ""),
+        )
+        .setWrapText(true)
+        .setOnClickAction(action_("openEventCard", { eventId: ev.id })),
+    );
+  });
+  if (load.meetings.length > AGENDA_MAX)
+    section.addWidget(
+      CardService.newTextParagraph().setText(
+        muted_("+ " + (load.meetings.length - AGENDA_MAX) + " more today"),
+      ),
+    );
+  return section;
+}
+
+/** A nudge when events in the next 30 days have no category yet; null when all is coloured. */
+function buildNeedsCategorySection_() {
+  let list;
+  try {
+    list = listUncoloured_(30, 10);
+  } catch (err) {
+    console.warn("Needs-category check failed", err);
+    return null;
+  }
+  if (!list.length) return null;
+  return CardService.newCardSection()
+    .setHeader(kicker_("Needs attention"))
+    .addWidget(
+      CardService.newDecoratedText()
+        .setText(
+          font_(
+            "<b>" + list.length + (list.length === 10 ? "+" : "") + "</b>",
+            THEME.accent2,
+          ) + " upcoming events have no colour",
+        )
+        .setBottomLabel("Open About in the ⋮ menu to pick them off")
+        .setStartIcon(icon_("label_important"))
+        .setWrapText(true),
+    );
+}
+
+function handleHomeColourNew() {
+  const r = colourNewEvents();
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().pushCard(
+        resultCard_(
+          "Done",
+          r
+            ? r.changed +
+                " event" +
+                (r.changed === 1 ? "" : "s") +
+                " coloured · " +
+                r.scanned +
+                " changed since last check"
+            : "Another run is in progress. Try again in a minute.",
+          "check_circle",
+        ),
+      ),
+    )
+    .build();
+}
+
+function handleHomeRules() {
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().pushCard(buildRulesCard_()))
+    .build();
 }
 
 // ───────────────────────── Event panel ─────────────────────────
@@ -620,6 +828,7 @@ function summariseLoad_(items, now) {
     }
   });
   return {
+    meetings: meetings,
     count: meetings.length,
     minutes: minutes,
     backToBack: backToBack,
