@@ -6,7 +6,8 @@ SAS Google Calendar add-on, built on the [sas-apps-script-kit](https://github.co
   New and changed events are coloured automatically (incremental sync: only what changed).
 - **Event panel**: key attendees + recent email threads, category dropdown (Apply / Reset),
   **Campus access** (one click adds the Proxyclick guest (Script property `VISITOR_PASS_EMAIL`) so it sends visitor passes), today's load.
-- **Menu (⋮)**: Recolour events · Colour new events now · Rules sheet · Automation on/off · About (version, last run, events that need a category).
+- **Weather**: forecast for your home city on the homepage and for each event's hour (Open-Meteo; only the city name is sent).
+- **Menu (⋮)**: Recolour events · Colour new events now · Rules sheet · Automation on/off · Settings · About (version, last run, events that need a category).
 - **Rules**: built-in defaults until you create your own rules Sheet (⋮ → Rules sheet). Each person gets their own,
   so the add-on can be shared with the T&I team later.
 

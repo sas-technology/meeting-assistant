@@ -46,4 +46,21 @@ assert.ok(
   m.oauthScopes.includes("https://www.googleapis.com/auth/spreadsheets"),
   "rules Sheet",
 );
+assert.ok(
+  m.oauthScopes.includes(
+    "https://www.googleapis.com/auth/script.external_request",
+  ),
+  "weather needs the external request scope",
+);
+assert.deepStrictEqual(
+  m.urlFetchWhitelist,
+  ["https://api.open-meteo.com/", "https://geocoding-api.open-meteo.com/"],
+  "outside requests are limited to Open-Meteo",
+);
+assert.ok(
+  (m.addOns.common.universalActions || []).some(
+    (a) => a.runFunction === "menuSettings",
+  ),
+  "Settings is in the menu",
+);
 console.log("manifest ok");

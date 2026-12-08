@@ -1,5 +1,6 @@
 # Changelog
 
+- v0.12.0 · 2026-12-08 · Settings card (home city, units, weather on/off, status) and weather from Open-Meteo on the homepage and each event; adds the external-request permission, limited to Open-Meteo
 - v0.11.0 · 2026-12-08 · Round colour dots like Google Calendar's in the agenda, colour key and load bar, in place of square blocks
 - v0.10.0 · 2026-12-08 · Docs site: custom Jekyll layout in the SAS look with a landing page, and a privacy policy page
 - v0.9.0 · 2026-12-08 · Docs site (GitHub Pages, Jekyll): user guide, rules and categories, Marketplace and IT setup, development notes, changelog

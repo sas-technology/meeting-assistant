@@ -101,17 +101,18 @@ The add-on currently runs on the default Apps Script project. A Marketplace list
    scopes below include restricted and sensitive ones.
 5. Add the scopes from `src/appsscript.json` in the repository in the repository. They must match the manifest exactly:
 
-| Scope                                 | Why the add-on needs it                      |
-| ------------------------------------- | -------------------------------------------- |
-| `calendar`                            | Read and recolour events                     |
-| `calendar.addons.execute`             | Run as a Calendar add-on                     |
-| `calendar.addons.current.event.read`  | Read the open event                          |
-| `calendar.addons.current.event.write` | Add the visitor-pass guest to the open event |
-| `gmail.readonly`                      | Recent email threads with key attendees      |
-| `spreadsheets`                        | Create and read each person's rules Sheet    |
-| `directory.readonly`                  | Look up attendee names                       |
-| `script.scriptapp`                    | The 6am automation trigger                   |
-| `userinfo.email`                      | Identify the signed-in user                  |
+| Scope                                 | Why the add-on needs it                                                      |
+| ------------------------------------- | ---------------------------------------------------------------------------- |
+| `calendar`                            | Read and recolour events                                                     |
+| `calendar.addons.execute`             | Run as a Calendar add-on                                                     |
+| `calendar.addons.current.event.read`  | Read the open event                                                          |
+| `calendar.addons.current.event.write` | Add the visitor-pass guest to the open event                                 |
+| `gmail.readonly`                      | Recent email threads with key attendees                                      |
+| `spreadsheets`                        | Create and read each person's rules Sheet                                    |
+| `directory.readonly`                  | Look up attendee names                                                       |
+| `script.scriptapp`                    | The 6am automation trigger                                                   |
+| `script.external_request`             | Weather from Open-Meteo.com, limited by `urlFetchWhitelist` to its two hosts |
+| `userinfo.email`                      | Identify the signed-in user                                                  |
 
 ## Setup: versioned deployment
 

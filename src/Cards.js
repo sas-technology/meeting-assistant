@@ -103,6 +103,8 @@ function onHomepage() {
   }
   if (load) {
     card.addSection(buildGlanceSection_(load, Date.now()));
+    const wx = buildWeatherSection_(Date.now());
+    if (wx) card.addSection(wx);
     const agenda = buildAgendaSection_(load, Date.now());
     if (agenda) card.addSection(agenda);
   } else {
@@ -376,6 +378,8 @@ function buildEventCard_(ev, ctxAttendees) {
   );
   const details = buildDetailsSection_(ev, attendees, findClashes_(ev));
   if (details) card.addSection(details);
+  const wx = buildEventWeatherSection_(ev);
+  if (wx) card.addSection(wx);
   if (people.length) card.addSection(buildAttendeesSection_(people));
   return card
     .addSection(buildCategorySection_(ev))
@@ -1021,6 +1025,217 @@ function buildLegendSection_() {
       .setBottomLabel(DECLINED_COLOUR),
   );
   return section;
+}
+
+// ───────────────────────── Weather ─────────────────────────
+
+function weatherRow_(label, headline, detail) {
+  return CardService.newDecoratedText()
+    .setText("<b>" + headline + "</b> " + label.text)
+    .setBottomLabel(detail)
+    .setWrapText(true)
+    .setStartIcon(icon_(label.icon));
+}
+
+function rainText_(pct) {
+  return typeof pct === "number" ? pct + "% chance of rain" : "";
+}
+
+/** Home: how it is now, today's high and low, and the chance of rain; null when weather is off or unavailable. */
+function buildWeatherSection_(now) {
+  const fc = getForecast_();
+  if (!fc) return null;
+  const day = pickDay_(fc, now);
+  if (!fc.current && !day) return null;
+  const code = fc.current ? fc.current.code : day.code;
+  const headline = formatTemp_(
+    fc.current ? fc.current.temp : day.max,
+    fc.units,
+  );
+  const detail = [
+    fc.place,
+    day
+      ? "H " +
+        formatTemp_(day.max, fc.units) +
+        " · L " +
+        formatTemp_(day.min, fc.units)
+      : "",
+    day ? rainText_(day.rain) : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return CardService.newCardSection()
+    .setHeader(kicker_("Weather"))
+    .addWidget(weatherRow_(weatherLabel_(code), headline, detail))
+    .addWidget(
+      CardService.newTextParagraph().setText(muted_(WEATHER_ATTRIBUTION)),
+    );
+}
+
+/** Event panel: the forecast for that event's hour (or day, if all day) at your home city; null outside the next 16 days. */
+function buildEventWeatherSection_(ev) {
+  if (!ev.start || (!ev.start.dateTime && !ev.start.date)) return null;
+  const fc = getForecast_();
+  if (!fc) return null;
+  let label, headline, detail;
+  if (ev.start.dateTime) {
+    const ms = new Date(ev.start.dateTime).getTime();
+    const h = pickHour_(fc, ms);
+    if (!h) return null;
+    label = weatherLabel_(h.code);
+    headline = formatTemp_(h.temp, fc.units);
+    detail = [
+      fc.place,
+      "at " + timeLabel_(ev.start.dateTime),
+      rainText_(h.rain),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  } else {
+    const d = pickDay_(
+      fc,
+      new Date(ev.start.date + "T12:00:00Z").getTime() - fc.offset * 1000,
+    );
+    if (!d) return null;
+    label = weatherLabel_(d.code);
+    headline =
+      "H " +
+      formatTemp_(d.max, fc.units) +
+      " · L " +
+      formatTemp_(d.min, fc.units);
+    detail = [fc.place, rainText_(d.rain)].filter(Boolean).join(" · ");
+  }
+  return CardService.newCardSection()
+    .setHeader(kicker_("Weather"))
+    .addWidget(weatherRow_(label, headline, detail))
+    .addWidget(
+      CardService.newTextParagraph().setText(muted_(WEATHER_ATTRIBUTION)),
+    );
+}
+
+// ───────────────────────── Settings ─────────────────────────
+
+function menuSettings() {
+  return universalCard_(buildSettingsCard_());
+}
+
+function buildSettingsCard_() {
+  const s = weatherSettings_();
+  const weather = CardService.newCardSection()
+    .setHeader(kicker_("Weather"))
+    .addWidget(
+      CardService.newTextInput()
+        .setFieldName("city")
+        .setTitle("Home city")
+        .setValue(s.city),
+    )
+    .addWidget(
+      CardService.newSelectionInput()
+        .setType(CardService.SelectionInputType.DROPDOWN)
+        .setTitle("Temperature")
+        .setFieldName("units")
+        .addItem("Celsius (°C)", "C", s.units === "C")
+        .addItem("Fahrenheit (°F)", "F", s.units === "F"),
+    )
+    .addWidget(
+      CardService.newSelectionInput()
+        .setType(CardService.SelectionInputType.SWITCH)
+        .setFieldName("weatherOn")
+        .addItem("Show weather", "1", s.on),
+    )
+    .addWidget(
+      CardService.newTextParagraph().setText(
+        muted_(
+          "Only the city name goes to Open-Meteo.com, a free weather service. No event titles, places or guests are sent.",
+        ),
+      ),
+    )
+    .addWidget(
+      CardService.newButtonSet().addButton(
+        primaryButton_("Save weather settings", action_("handleSaveSettings")),
+      ),
+    );
+
+  const on = automationOn_();
+  const pass = visitorPassEmail_();
+  const rulesUrl = rulesSheetUrl_();
+  const status = CardService.newCardSection()
+    .setHeader(kicker_("Status"))
+    .addWidget(
+      CardService.newDecoratedText()
+        .setText("<b>Automation " + (on ? "on" : "off") + "</b>")
+        .setBottomLabel(
+          on
+            ? "New and changed events are coloured within minutes"
+            : "Events are only coloured when you ask",
+        )
+        .setWrapText(true)
+        .setStartIcon(icon_(on ? "toggle_on" : "toggle_off"))
+        .setButton(
+          secondaryButton_(
+            on ? "Turn off" : "Turn on",
+            action_("handleSettingsAutomation"),
+          ),
+        ),
+    )
+    .addWidget(
+      CardService.newDecoratedText()
+        .setText(
+          pass
+            ? "<b>Visitor pass set up</b>"
+            : font_("<b>Visitor pass not set up</b>", THEME.accent2),
+        )
+        .setBottomLabel(
+          pass
+            ? "Set by the add-on owner in Script properties"
+            : "The add-on owner sets VISITOR_PASS_EMAIL in Script properties",
+        )
+        .setWrapText(true)
+        .setStartIcon(icon_("badge")),
+    )
+    .addWidget(
+      CardService.newDecoratedText()
+        .setText(rulesUrl ? "<b>Your rules Sheet</b>" : "<b>Built-in rules</b>")
+        .setBottomLabel(
+          rulesUrl
+            ? "Edit your categories and keywords in Sheets"
+            : "Create your own Sheet to change them",
+        )
+        .setWrapText(true)
+        .setStartIcon(icon_("table_chart"))
+        .setButton(secondaryButton_("Rules sheet", action_("handleHomeRules"))),
+    );
+
+  return CardService.newCardBuilder()
+    .setHeader(header_("Settings", "v" + APP_VERSION))
+    .addSection(weather)
+    .addSection(status)
+    .build();
+}
+
+/** Saves the form. A new city is looked up first; if it can't be found the old one is kept and you are told. */
+function handleSaveSettings(e) {
+  const input = readSettingsInput_(e);
+  const cur = weatherSettings_();
+  let note = "Saved";
+  if (!input.city) input.city = cur.city;
+  else if (input.on && input.city !== cur.city && !weatherPlace_(input.city)) {
+    note = "Couldn't find " + input.city + ". Check the spelling.";
+    input.city = cur.city;
+  }
+  saveWeatherSettings_(input);
+  return CardService.newActionResponseBuilder()
+    .setNotification(CardService.newNotification().setText(note))
+    .setNavigation(CardService.newNavigation().updateCard(buildSettingsCard_()))
+    .build();
+}
+
+function handleSettingsAutomation() {
+  if (automationOn_()) removeTriggers();
+  else installTriggers();
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().updateCard(buildSettingsCard_()))
+    .build();
 }
 
 // ───────────────────────── Menu (⋮ in the add-on header) ─────────────────────────

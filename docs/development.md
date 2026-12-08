@@ -16,6 +16,7 @@ kit layout. The source is in a private SAS Technology repository.
 | `src/Categorise.js`   | Title to category: remembered titles first, then rules                               |
 | `src/Colouring.js`    | Recolouring, incremental sync, triggers                                              |
 | `src/Cards.js`        | Homepage, event panel and menu cards                                                 |
+| `src/Weather.js`      | Weather from Open-Meteo: settings, forecast fetch and cache, pure helpers            |
 | `src/appsscript.json` | Manifest: scopes, menu, icon                                                         |
 | `tests/`              | Node tests on the kit's `test-mocks` sandbox plus Calendar and CardService fakes     |
 | `marketplace/`        | Marketplace icons                                                                    |
@@ -54,6 +55,15 @@ what the card code builds, so they check content and behaviour, not how a card l
 - The visitor-pass address lives in the Script property `VISITOR_PASS_EMAIL`, not in the code.
 - Visitor pass uses `CalendarEventActionResponse.addAttendees`, which needs
   `currentEventAccess: READ_WRITE`. The user still clicks Save.
+
+## Weather
+
+`src/Weather.js` calls Open-Meteo (a geocoding request for the city, then a forecast request) with
+`UrlFetchApp`. The manifest limits outside requests to its two hosts with `urlFetchWhitelist` and
+adds the `script.external_request` scope. The city name and coordinates are the only things sent,
+the forecast is cached for 30 minutes, and a failure shows no weather rather than an error. Tests
+use a fake `UrlFetchApp` and assert that no event title, place or account detail appears in any
+request.
 
 ## Data and privacy
 
