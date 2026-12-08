@@ -10,7 +10,7 @@
  * Colours are personal: attendees never see them, and no notifications are sent.
  */
 
-const APP_VERSION = "0.4.0"; // kept in step with package.json by tools/bump.js
+const APP_VERSION = "0.5.0"; // kept in step with package.json by tools/bump.js
 
 // ───────────────────────── SAS theme (from sas-apps-script-kit tokens.css) ─────────────────────────
 // Cards can't load CSS or fonts, so only the colour tokens carry over.
@@ -73,45 +73,40 @@ const DEFAULT_CATEGORIES = [
 ];
 
 // Checked top to bottom; the first match wins. Each pattern is a case-insensitive regular expression.
+// Neutral, team-wide starting points: generic words only, no names of people, vendors or trips.
+// Each person tunes their own copy in the rules Sheet (⋮ → Rules sheet).
 const DEFAULT_RULES = [
-  ["Toddle / LMS", "toddle session with arti"],
-  ["Projects & builds", "attendance dashboard"],
-  ["PD & training", "singapore developer day|edtech summit|in-service"],
-  ["Team & THC", "deans lunch"],
-  ["Leadership & 1:1s", "working breakfast"],
-  ["Vendors & external", "^(canceled: )?(arleen abu|bryan fawcett) and "],
-  ["PD & training", "^session a$"],
+  [
+    "Leadership & 1:1s",
+    "1:1|one[- ]on[- ]one|leadership|coordinators|budget|performance review|check[- ]in|working (breakfast|lunch)|new hire|onboarding|steering",
+  ],
   [
     "Personal / OOO",
-    "out of office|turi beach|boasberg|atlas|trevor noah|pirate land|baby shower|apple event|robotics trip",
+    "out of office|\\booo\\b|\\bpto\\b|annual leave|day off|on leave|dentist|doctor|medical|focus time",
   ],
   [
     "Social",
-    "party|celebrat|lunch|photo|drinks|social|bday|birthday|breakfast|greeter|white tent|ops-stacle|dinner|world caf",
+    "party|celebrat|potluck|birthday|bday|farewell|baby shower|social|drinks|team lunch|dinner|photo|greeter",
   ],
   [
     "Toddle / LMS",
-    "toddle|gradebook|grading|report card|standards|attendance|behaviour|behavior|m301|ele migration|assignment visib|eaa access|\\bcr list|change request|britta|ruth|plc|lockdown|ap chinese",
-  ],
-  [
-    "Leadership & 1:1s",
-    "jamie|ool monday|coordinators|soy catch|budget|wasc|new hire|cic meeting",
+    "toddle|gradebook|grading|report card|standards|\\blms\\b|assignment|behaviou?r|change request|\\bcr list",
   ],
   [
     "Team & THC",
-    "\\bthc|technology & innovation|extended technology|ed tech - monthly|team meeting|it help|tech walkthrough",
+    "\\bthc|technology & innovation|team meeting|all[- ]hands|stand-?up|retro|it help|help ?desk|tech walkthrough",
   ],
   [
     "Vendors & external",
-    "edtech impact|google technical|mclass|classlink|securly|workflows|sas <> |dpia|data breach|staffsafe|cpoms|ssis|itservices|personal data|safeguarding|workspace audit|\\[sas\\] weekly|calendly",
+    "vendor|supplier|procurement|renewal|\\bdemo\\b|contract|quote|walk[- ]?through|google technical|workspace audit|dpia|data breach|safeguarding|calendly|sas <> ",
   ],
   [
     "PD & training",
-    "emerging tech|first 30|eagles|vibe coding|claudefest|training|workshop",
+    "training|workshop|webinar|conference|summit|in-service|\\bpd\\b|professional development|emerging tech|vibe coding",
   ],
   [
     "Projects & builds",
-    "ai hub|\\bapp\\b|apps script|golf|vex|dashboard|ci/cd|mtss|subs process|digital toolkit|andrew",
+    "project|dashboard|\\bapp\\b|apps script|build|roadmap|sprint|launch|migration|ci/cd|ai hub|prototype|go-live",
   ],
 ];
 
