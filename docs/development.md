@@ -19,7 +19,7 @@ kit layout. The source is in a private SAS Technology repository.
 | `src/appsscript.json` | Manifest: scopes, menu, icon                                                         |
 | `tests/`              | Node tests on the kit's `test-mocks` sandbox plus Calendar and CardService fakes     |
 | `marketplace/`        | Marketplace icons                                                                    |
-| `docs/`               | This site                                                                            |
+| `docs/`               | This site: Jekyll with a custom SAS layout (`_layouts/`, `assets/css/site.css`)      |
 
 ## Day to day
 

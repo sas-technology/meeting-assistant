@@ -137,7 +137,7 @@ In the GCP project, open **Google Workspace Marketplace SDK**.
 2. **Store Listing**: paste the text above, upload the icons and banner, add the screenshots,
    pick the category and language.
 3. **Publish**. Private apps are expected to publish without Google review (**Confirm**).
-   A privacy policy and terms link may be asked for; if so, point them at SAS's own pages.
+   A privacy policy link is asked for: use the [privacy policy](privacy) page on this site, once Pages is on. A terms link may also be asked for; if so, point it at SAS's own pages.
 
 ## Setup: IT install for T&I
 

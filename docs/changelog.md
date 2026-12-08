@@ -5,6 +5,7 @@
 
 [Docs home](./)
 
+- v0.10.0 · 2026-12-08 · Docs site: custom Jekyll layout in the SAS look with a landing page, and a privacy policy page
 - v0.9.0 · 2026-12-08 · Docs site (GitHub Pages, Jekyll): user guide, rules and categories, Marketplace and IT setup, development notes, changelog
 - v0.8.0 · 2026-12-08 · Event panel details: time and length, location, join button, guest responses, clash warning
 - v0.7.0 · 2026-12-08 · Homepage dashboard: today at a glance with load bar, now/next with countdown, colour-coded agenda, needs-attention count, quick-action footer
