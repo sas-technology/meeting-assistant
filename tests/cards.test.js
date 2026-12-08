@@ -6,6 +6,7 @@ const guest = (email, extra) => Object.assign({ email, responseStatus: "accepted
 const me = { email: "me@example.org", self: true, responseStatus: "accepted" };
 
 // Today: overlaps counted once, back-to-backs, declined and "free" left out
+const PASS = { VISITOR_PASS_EMAIL: "passes@example.org" };
 let app = makeApp();
 const load = app.call(`summariseLoad_(${JSON.stringify([
   ev("1", "A", { start: { dateTime: "2026-12-10T09:00:00+08:00" }, end: { dateTime: "2026-12-10T10:00:00+08:00" } }),
@@ -21,7 +22,7 @@ assert.strictEqual(load.next.summary, "C");
 
 // Event card: attendees first (only when someone else is invited), visitor pass flagged for outside guests
 const e1 = ev("x", "Vendor demo", { attendees: [me, guest("rep@example.com", { organizer: true })] });
-app = makeApp({ events: [e1] });
+app = makeApp({ events: [e1], props: PASS });
 app.call(`buildEventCard_(${JSON.stringify(e1)})`);
 const headers = app.cards.headers();
 assert.ok(headers[0].startsWith("KEY ATTENDEES"), "attendees first: " + headers.join(", "));
@@ -30,25 +31,31 @@ assert.ok(app.cards.texts().some((t) => /1 outside guest · no visitor pass/.tes
 
 // Just you: no attendees section
 const e2 = ev("y", "Planning", { attendees: [me] });
-app = makeApp({ events: [e2] });
+app = makeApp({ events: [e2], props: PASS });
 app.call(`buildEventCard_(${JSON.stringify(e2)})`);
 assert.ok(!app.cards.headers().some((h) => /KEY ATTENDEES/.test(h)));
 
 // Pass already added: shown as requested, Proxyclick not listed as a person
-const e3 = ev("z", "Visit", { attendees: [me, guest("guest@example.com"), guest("meeting@proxyclick.com")] });
-app = makeApp({ events: [e3] });
+const e3 = ev("z", "Visit", { attendees: [me, guest("guest@example.com"), guest("passes@example.org")] });
+app = makeApp({ events: [e3], props: PASS });
 app.call(`buildEventCard_(${JSON.stringify(e3)})`);
 assert.ok(app.cards.texts().some((t) => /Visitor pass requested/.test(t)));
 assert.ok(!app.cards.texts().some((t) => /proxyclick/.test(t) && /<b>/.test(t)), "Proxyclick isn't a key attendee");
 
-// The button adds exactly Proxyclick to the open event
-app = makeApp();
+// The button adds exactly the configured address to the open event
+app = makeApp({ props: PASS });
 app.call("handleAddVisitorPass()");
 const add = app.cards.log.find((l) => l.call === "addAttendees");
-assert.deepStrictEqual(JSON.parse(JSON.stringify(add.args[0])), ["meeting@proxyclick.com"]);
+assert.deepStrictEqual(JSON.parse(JSON.stringify(add.args[0])), ["passes@example.org"]);
+
+// Not set up: says how, instead of a broken button
+app = makeApp();
+app.call(`buildEventCard_(${JSON.stringify(e1)})`);
+assert.ok(app.cards.texts().some((t) => /Visitor pass not set up/.test(t)));
+assert.ok(!app.cards.log.some((l) => l.call === "setText" && l.args[0] === "Add visitor pass"));
 
 // Unsaved event still offers the visitor pass
-app = makeApp();
+app = makeApp({ props: PASS });
 app.call(`onCalendarEventOpen({ calendar: { attendees: [] } })`);
 assert.ok(app.cards.headers().includes("CAMPUS ACCESS"));
 

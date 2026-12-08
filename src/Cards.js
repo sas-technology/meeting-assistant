@@ -167,7 +167,7 @@ function handleSetCategory(e) {
 
 // ───────────────────────── Campus access (Proxyclick visitor pass) ─────────────────────────
 
-function isVisitorPass_(email) { return String(email || '').toLowerCase() === VISITOR_PASS_EMAIL; }
+function isVisitorPass_(email) { const pass = visitorPassEmail_(); return !!pass && String(email || '').toLowerCase() === pass; }
 
 /** Guests from outside your domain (not rooms, not Proxyclick). */
 function externalGuests_(attendees) {
@@ -178,6 +178,12 @@ function externalGuests_(attendees) {
 
 function buildVisitorPassSection_(attendees) {
   const section = CardService.newCardSection().setHeader(kicker_('Campus access'));
+  if (!visitorPassEmail_()) {
+    return section.addWidget(CardService.newDecoratedText().setWrapText(true)
+      .setText(font_('<b>Visitor pass not set up</b>', THEME.accent2))
+      .setBottomLabel('Apps Script → Project Settings → Script properties: add VISITOR_PASS_EMAIL')
+      .setStartIcon(icon_('badge')));
+  }
   const hasPass = attendees.some(a => isVisitorPass_(a.email));
   const visitors = externalGuests_(attendees);
 
@@ -192,7 +198,7 @@ function buildVisitorPassSection_(attendees) {
     .setText(visitors.length
       ? font_('<b>' + visitors.length + ' outside guest' + (visitors.length > 1 ? 's' : '') + ' · no visitor pass</b>', THEME.accent2)
       : 'No visitor pass')
-    .setBottomLabel('Adds ' + VISITOR_PASS_EMAIL + ' as a guest. Save the event to send it.')
+    .setBottomLabel('Adds ' + visitorPassEmail_() + ' as a guest. Save the event to send it.')
     .setStartIcon(icon_('badge')));
   section.addWidget(CardService.newButtonSet().addButton(
     (visitors.length ? primaryButton_ : secondaryButton_)('Add visitor pass', action_('handleAddVisitorPass'))));
@@ -202,7 +208,7 @@ function buildVisitorPassSection_(attendees) {
 /** Adds Proxyclick to the event that's open in Calendar. You still click Save, so nothing sends without you. */
 function handleAddVisitorPass() {
   return CardService.newCalendarEventActionResponseBuilder()
-    .addAttendees([VISITOR_PASS_EMAIL])
+    .addAttendees([visitorPassEmail_()])
     .build();
 }
 

@@ -26,8 +26,13 @@ const LOGO_URL = 'https://lh3.googleusercontent.com/d/1pkne44ZjlroXNEL81-55xUCgN
 
 const CAL_ID = 'primary';
 
-/** Adding this guest to an invite makes Proxyclick send campus visitor passes. */
-const VISITOR_PASS_EMAIL = 'meeting@proxyclick.com';
+/**
+ * The guest that triggers campus visitor passes (Proxyclick), from Script properties →
+ * VISITOR_PASS_EMAIL, so the address isn't in the code. Empty = Campus access shows how to set it.
+ */
+function visitorPassEmail_() {
+  return String(PropertiesService.getScriptProperties().getProperty('VISITOR_PASS_EMAIL') || '').trim().toLowerCase();
+}
 const MAX_ATTENDEES = 8;
 
 // ───────────────────────── Google Calendar's 11 event colours ─────────────────────────
@@ -39,7 +44,7 @@ const GOOGLE_COLOURS = {
   Banana:    { colorId: '5',  hex: '#f6bf26' },
   Tangerine: { colorId: '6',  hex: '#f4511e' },
   Peacock:   { colorId: '7',  hex: '#039be5' },
-  Graphite:  { colorId: '8',  hex: '#616161' },
+  Graphite:  { colorId: '8',  hex: '#5f6368' }, // display swatch ≈ Graphite
   Blueberry: { colorId: '9',  hex: '#3f51b5' },
   Basil:     { colorId: '10', hex: '#0b8043' },
   Tomato:    { colorId: '11', hex: '#d50000' },
