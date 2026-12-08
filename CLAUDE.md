@@ -1,0 +1,53 @@
+# Meeting Assistant — notes for Claude Code
+
+Google Calendar add-on (Apps Script, V8) for SAS. Owner: Bryan Fawcett (T&I).
+Read `README.md` for features and layout, `AGENTS.md` for the org rules.
+
+## How this repo works
+
+- `src/` is the Apps Script project, pushed with clasp (`npm run push` = tests, then `clasp push`).
+  `.clasp.json` is local and never committed. The test deployment runs HEAD.
+- Built on `sas-technology/sas-apps-script-kit`: `tests/as-mocks.js` comes from the kit's
+  `test-mocks` component (`saskit add test-mocks`, recorded in `.kit.json`) — don't edit it,
+  extend `tests/sandbox.js` instead.
+- Tests: `npm test` (node, synthetic data only — use example.org / example.com addresses).
+  `npm run check` runs the org PII scan and page check. Don't change `tools/pii_scan.py`'s allowlist.
+
+## Org rules that CI enforces
+
+- `main` is protected: every change goes through a PR from a branch
+  (`bfawcett/<short-description>`). Fill in `.github/PULL_REQUEST_TEMPLATE.md`.
+  A human approves and merges; agents never merge.
+- Required checks: Org lint (Prettier 3 on changed files, markdownlint MD060 table spacing),
+  Release version check, PR metadata, Repo standards, All checks green.
+- Run `npx prettier@3 --write` on changed files before committing.
+- Release version check: a PR gets the next **minor** after the version on `main`
+  (0.3.0 → 0.4.0). Use `npm run bump -- minor "what changed"` once per PR; it updates
+  `package.json`, `APP_VERSION` in `src/Config.js` and `CHANGELOG.md` together.
+- Commit messages: Conventional Commits style, explain why.
+
+## Apps Script constraints learned the hard way
+
+- An add-on gets **one time-based trigger per user** (the 6am daily check uses it).
+  Never create one-off/background time triggers — long jobs run in steps with a Continue
+  button (see `recolourStep_` / `handleRecolourStep`).
+- Card actions time out at 30 s. `Columns` widgets don't render in the Calendar event panel.
+- Card icons can't be tinted; colour swatches are coloured text (`swatch_`).
+- `VISITOR_PASS_EMAIL` lives in Script properties (Proxyclick address), not in code.
+- Visitor pass uses `CalendarEventActionResponse.addAttendees` (needs
+  `currentEventAccess: READ_WRITE`); the user still clicks Save.
+
+## Styling
+
+SAS design system via the kit's tokens: SAS Blue `#001e5f` (primary, filled buttons),
+SAS Red `#ab162b` (needs attention), muted `#5a5b5f`. Calendar colours: Leadership = Blueberry,
+Toddle = Tomato, Projects = Banana, Team & THC = Peacock, Vendors = Sage, PD = Lavender,
+Social = Flamingo, Personal/OOO + declined = Graphite. Calendar's colour labels were renamed
+to match (only these 8 exist).
+
+## Next up (agreed, not started)
+
+1. Neutral, team-wide default rules (current defaults name individuals) so T&I colleagues start clean.
+2. Private Google Workspace Marketplace listing: standard GCP project (OAuth consent Internal),
+   versioned deployment (`npm run release`), Marketplace SDK app config + store listing
+   (icons 32/48/96/128 from `assets/`, screenshots), then IT installs for the T&I group/OU.
