@@ -370,6 +370,8 @@ function buildEventCard_(ev, ctxAttendees) {
   const people = attendees.filter(
     (a) => !a.self && !a.resource && !isVisitorPass_(a.email),
   );
+  const details = buildDetailsSection_(ev, attendees, findClashes_(ev));
+  if (details) card.addSection(details);
   if (people.length) card.addSection(buildAttendeesSection_(people));
   return card
     .addSection(buildCategorySection_(ev))
@@ -377,6 +379,157 @@ function buildEventCard_(ev, ctxAttendees) {
     .addSection(buildLoadSection_())
     .setFixedFooter(footer)
     .build();
+}
+
+// ───────────────────────── Event details ─────────────────────────
+
+/** Pure: "45 min", "1 h" or "1 h 30 min" between two ISO times; "" if either is missing. */
+function durationLabel_(startIso, endIso) {
+  if (!startIso || !endIso) return "";
+  const mins = Math.round((new Date(endIso) - new Date(startIso)) / 60000);
+  if (!(mins > 0)) return "";
+  if (mins < 60) return mins + " min";
+  const h = Math.floor(mins / 60),
+    m = mins % 60;
+  return h + " h" + (m ? " " + m + " min" : "");
+}
+
+/** Pure: "4 guests · 2 accepted · 1 declined · 1 awaiting" for the people (not rooms) on an event; "" if none. */
+function guestSummary_(attendees) {
+  const people = (attendees || []).filter((a) => !a.self && !a.resource);
+  if (!people.length) return "";
+  const n = (status) =>
+    people.filter((a) => (a.responseStatus || "needsAction") === status).length;
+  const parts = [people.length + (people.length === 1 ? " guest" : " guests")];
+  if (n("accepted")) parts.push(n("accepted") + " accepted");
+  if (n("declined")) parts.push(n("declined") + " declined");
+  const waiting = n("needsAction") + n("tentative");
+  if (waiting) parts.push(waiting + " awaiting");
+  return parts.join(" · ");
+}
+
+/** Pure: a video-call link from the event, only if it is https; otherwise "". */
+function joinUrl_(ev) {
+  const points = (ev.conferenceData && ev.conferenceData.entryPoints) || [];
+  const video = points.find((p) => p.entryPointType === "video" && p.uri);
+  const url = ev.hangoutLink || (video && video.uri) || "";
+  return /^https:\/\//.test(url) ? url : "";
+}
+
+/** Pure: your other meetings that overlap this one (not declined, not "free", not cancelled). */
+function overlapping_(ev, items) {
+  if (!ev.start || !ev.start.dateTime || !ev.end) return [];
+  const s = new Date(ev.start.dateTime).getTime();
+  const f = new Date(ev.end.dateTime).getTime();
+  return (items || []).filter(
+    (o) =>
+      o.id !== ev.id &&
+      o.status !== "cancelled" &&
+      o.start &&
+      o.start.dateTime &&
+      o.transparency !== "transparent" &&
+      (!o.eventType ||
+        o.eventType === "default" ||
+        o.eventType === "fromGmail") &&
+      myStatus_(o) !== "declined" &&
+      new Date(o.start.dateTime).getTime() < f &&
+      new Date(o.end.dateTime).getTime() > s,
+  );
+}
+
+function findClashes_(ev) {
+  if (!ev.start || !ev.start.dateTime) return [];
+  try {
+    const res = Calendar.Events.list(CAL_ID, {
+      timeMin: ev.start.dateTime,
+      timeMax: ev.end.dateTime,
+      singleEvents: true,
+      orderBy: "startTime",
+      maxResults: 20,
+    });
+    return overlapping_(ev, res.items || []);
+  } catch (err) {
+    console.warn("Clash check failed", err);
+    return [];
+  }
+}
+
+function buildDetailsSection_(ev, attendees, clashes) {
+  const section = CardService.newCardSection().setHeader(kicker_("Details"));
+  let rows = 0;
+  const add = (widget) => {
+    rows++;
+    return section.addWidget(widget);
+  };
+  if (ev.start && ev.start.date && !ev.start.dateTime)
+    add(
+      CardService.newDecoratedText()
+        .setTopLabel("TIME")
+        .setText("All day")
+        .setStartIcon(icon_("schedule")),
+    );
+  if (ev.start && ev.start.dateTime) {
+    const length = durationLabel_(ev.start.dateTime, ev.end && ev.end.dateTime);
+    add(
+      CardService.newDecoratedText()
+        .setTopLabel("TIME")
+        .setText(
+          timeLabel_(ev.start.dateTime) +
+            (ev.end && ev.end.dateTime
+              ? " – " + timeLabel_(ev.end.dateTime)
+              : "") +
+            (length ? muted_(" · " + length) : ""),
+        )
+        .setStartIcon(icon_("schedule")),
+    );
+  }
+  if (ev.location)
+    add(
+      CardService.newDecoratedText()
+        .setTopLabel("WHERE")
+        .setText(ev.location)
+        .setWrapText(true)
+        .setStartIcon(icon_("place")),
+    );
+  const guests = guestSummary_(attendees);
+  if (guests)
+    add(
+      CardService.newDecoratedText()
+        .setTopLabel("GUESTS")
+        .setText(guests)
+        .setWrapText(true)
+        .setStartIcon(icon_("group")),
+    );
+  (clashes || []).slice(0, 2).forEach((o) =>
+    add(
+      CardService.newDecoratedText()
+        .setTopLabel(font_("CLASHES WITH", THEME.accent2))
+        .setText(o.summary || "Untitled")
+        .setBottomLabel(
+          timeLabel_(o.start.dateTime) + " – " + timeLabel_(o.end.dateTime),
+        )
+        .setWrapText(true)
+        .setStartIcon(icon_("warning"))
+        .setOnClickAction(action_("openEventCard", { eventId: o.id })),
+    ),
+  );
+  if ((clashes || []).length > 2)
+    add(
+      CardService.newTextParagraph().setText(
+        muted_("+ " + (clashes.length - 2) + " more clashes"),
+      ),
+    );
+  const url = joinUrl_(ev);
+  if (url)
+    add(
+      CardService.newButtonSet().addButton(
+        CardService.newTextButton()
+          .setText("Join meeting")
+          .setTextButtonStyle(CardService.TextButtonStyle.OUTLINED)
+          .setOpenLink(CardService.newOpenLink().setUrl(url)),
+      ),
+    );
+  return rows ? section : null;
 }
 
 function buildCategorySection_(ev) {
