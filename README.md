@@ -5,21 +5,21 @@ SAS Google Calendar add-on, built on the [sas-apps-script-kit](https://github.co
 - **Colour-coding**: 8 categories mapped to the Google colours closest to the SAS palette; declined events go Graphite.
   New and changed events are coloured automatically (incremental sync: only what changed).
 - **Event panel**: key attendees + recent email threads, category dropdown (Apply / Reset),
-  **Campus access** (one click adds `meeting@proxyclick.com` so Proxyclick sends visitor passes), today's load.
+  **Campus access** (one click adds the Proxyclick guest (Script property `VISITOR_PASS_EMAIL`) so it sends visitor passes), today's load.
 - **Menu (⋮)**: Recolour events · Colour new events now · Rules sheet · Automation on/off · About (version, last run, events that need a category).
 - **Rules**: built-in defaults until you create your own rules Sheet (⋮ → Rules sheet). Each person gets their own,
   so the add-on can be shared with the T&I team later.
 
 ## Layout
 
-| Path | What |
-|---|---|
-| `src/Config.js` | Version, SAS theme tokens, Google colours, default categories + rules, rules Sheet |
-| `src/Categorise.js` | Title → category (remembered titles first, then rules) |
-| `src/Colouring.js` | Recolouring, incremental sync, triggers |
-| `src/Cards.js` | Homepage, event panel, menu cards |
-| `src/appsscript.json` | Manifest (scopes, menu, icon) |
-| `tests/` | Node tests on the kit's `test-mocks` sandbox (`as-mocks.js`) + Calendar/CardService fakes in `sandbox.js` |
+| Path                  | What                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| `src/Config.js`       | Version, SAS theme tokens, Google colours, default categories + rules, rules Sheet                        |
+| `src/Categorise.js`   | Title → category (remembered titles first, then rules)                                                    |
+| `src/Colouring.js`    | Recolouring, incremental sync, triggers                                                                   |
+| `src/Cards.js`        | Homepage, event panel, menu cards                                                                         |
+| `src/appsscript.json` | Manifest (scopes, menu, icon)                                                                             |
+| `tests/`              | Node tests on the kit's `test-mocks` sandbox (`as-mocks.js`) + Calendar/CardService fakes in `sandbox.js` |
 
 ## First time
 

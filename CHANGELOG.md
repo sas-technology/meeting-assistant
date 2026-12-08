@@ -1,5 +1,6 @@
 # Changelog
 
+- v0.4.0 · 2026-12-08 · Recolour runs in steps with a Continue button (add-ons allow only one time-based trigger); old one-off triggers cleaned up
 - v0.3.0 · 2026-12-08 · Split into Config/Categorise/Colouring/Cards; incremental sync (only changed events); rules in a per-person Sheet; remembered titles match by prefix; declined events go Graphite; 'Needs a category' list in About; Campus access: one-click Proxyclick visitor pass; tests on the kit's test-mocks sandbox; calendar colour labels renamed to the categories
 - v0.2.0 · 2026-12-08 · Add-on menu (recolour, colour now, automation, about), version number, recolour runs in background, colour swatches in key, side-by-side Apply/Reset, attendees hidden when just you
 - v0.1.0 · 2026-12-08 · First clasp version: SAS styling, category dropdown, key attendees, today's load, colour icon
