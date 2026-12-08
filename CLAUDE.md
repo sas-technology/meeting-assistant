@@ -37,6 +37,10 @@ Read `README.md` for features and layout, `AGENTS.md` for the org rules.
 - Visitor pass uses `CalendarEventActionResponse.addAttendees` (needs
   `currentEventAccess: READ_WRITE`); the user still clicks Save.
 
+- Weather (`src/Weather.js`) is the only outside call: Open-Meteo, city name or coordinates only,
+  never event text. The manifest whitelists its two hosts. The kit's `Utilities.formatDate` mock does
+  not implement `h:mm a`, so tests don't assert time text.
+
 ## Styling
 
 SAS design system via the kit's tokens: SAS Blue `#001e5f` (primary, filled buttons),

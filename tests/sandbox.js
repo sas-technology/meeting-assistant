@@ -144,6 +144,17 @@ function makeApp(opts) {
   s.LockService.getUserLock = s.LockService.getScriptLock;
   s.Session.getScriptTimeZone = () => "Asia/Singapore";
 
+  const fetched = [];
+  const UrlFetchApp = {
+    fetch: (url) => {
+      fetched.push(url);
+      const r = opts.fetch ? opts.fetch(url) : { code: 404, body: "{}" };
+      return {
+        getResponseCode: () => r.code,
+        getContentText: () => r.body,
+      };
+    },
+  };
   const cal = makeCalendar(opts.events);
   const cards = makeCardService();
   const triggers = [];
@@ -160,6 +171,7 @@ function makeApp(opts) {
   Object.assign(app.ctx, {
     Calendar: { Events: cal.Events },
     CardService: cards.CardService,
+    UrlFetchApp,
     ScriptApp: {
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: (t) => triggers.splice(triggers.indexOf(t), 1),
@@ -180,6 +192,7 @@ function makeApp(opts) {
     cal,
     cards,
     triggers,
+    fetched,
     call: (expr) => {
       const out = require("node:vm").runInContext(expr, app.ctx);
       return out === undefined ? undefined : JSON.parse(JSON.stringify(out)); // plain host values, like the kit's run()
