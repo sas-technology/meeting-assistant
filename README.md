@@ -19,6 +19,7 @@ SAS Google Calendar add-on, built on the [sas-apps-script-kit](https://github.co
 | `src/Colouring.js`    | Recolouring, incremental sync, triggers                                                                   |
 | `src/Cards.js`        | Homepage, event panel, menu cards                                                                         |
 | `src/appsscript.json` | Manifest (scopes, menu, icon)                                                                             |
+| `marketplace/`        | Private Marketplace listing: icons, store text, screenshot checklist, GCP + IT setup notes                |
 | `tests/`              | Node tests on the kit's `test-mocks` sandbox (`as-mocks.js`) + Calendar/CardService fakes in `sandbox.js` |
 
 ## First time
