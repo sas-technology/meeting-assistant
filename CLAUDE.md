@@ -45,9 +45,15 @@ Learning platforms = Tomato, Projects = Banana, Team meetings = Peacock, Vendors
 Social = Flamingo, Personal/OOO + declined = Graphite. Calendar's colour labels were renamed
 to match (only these 8 exist).
 
-## Next up (agreed, not started)
+## Releasing
 
-1. Neutral, team-wide default rules (current defaults name individuals) so T&I colleagues start clean.
-2. Private Google Workspace Marketplace listing: standard GCP project (OAuth consent Internal),
-   versioned deployment (`npm run release`), Marketplace SDK app config + store listing
-   (icons 32/48/96/128 from `assets/`, screenshots), then IT installs for the T&I group/OU.
+- One CHANGELOG entry per version (`npm run bump` writes it). Cut a release once the PRs are merged to `main`.
+- After every release, push to Apps Script: `npm run release` (tests, `clasp push`, then a numbered
+  Apps Script version named `v<package.json version>`). Run it from an up-to-date `main`.
+- Merge only through the merge queue (squash, auto-merge once green); never `--admin`.
+
+## Next up
+
+- Private Google Workspace Marketplace listing: the kit is in `marketplace/` (icons, store text,
+  setup notes). Still to do by hand: the 220x140 banner, the screenshots, the GCP project and the
+  IT install. Steps marked **Confirm** there are unchecked against the live console.
