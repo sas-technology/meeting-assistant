@@ -10,6 +10,9 @@ const WEATHER_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const WEATHER_CACHE_SECONDS = 1800; // 30 minutes
 const WEATHER_ATTRIBUTION = "Weather data by Open-Meteo.com";
 
+/** Why the last weather lookup in this run failed: "", "permission", "city", "network" or "service". */
+let weatherProblem_ = "";
+
 // ───────────────────────── Settings ─────────────────────────
 
 /** Your weather settings: city, units ("C" or "F") and whether weather is shown. */
@@ -138,12 +141,29 @@ function shapeForecast_(raw, place, units) {
 function fetchJson_(url) {
   try {
     const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-    if (res.getResponseCode() !== 200) return null;
+    if (res.getResponseCode() !== 200) {
+      weatherProblem_ = "service";
+      return null;
+    }
     return JSON.parse(res.getContentText());
   } catch (err) {
     console.warn("Weather request failed", err);
+    weatherProblem_ = /permission|authori[sz]|scope/i.test(String(err))
+      ? "permission"
+      : "network";
     return null;
   }
+}
+
+/** Pure: a plain-words reason and fix for a weather problem code. */
+function weatherProblemText_(problem) {
+  if (problem === "permission")
+    return "Needs permission to reach the weather service. Remove and re-install the add-on (or re-authorise it) to approve the new permission.";
+  if (problem === "city")
+    return "Couldn't find your home city. Check the name in Settings.";
+  if (problem === "network")
+    return "Couldn't reach the weather service. It will retry the next time you open this.";
+  return "The weather service didn't answer. It will retry the next time you open this.";
 }
 
 /** Looks a city up by name: {name, lat, lon} or null. Only the city name is sent. */
@@ -176,7 +196,10 @@ function weatherPlace_(city) {
     }
   }
   const found = geocodeCity_(city);
-  if (!found) return null;
+  if (!found) {
+    if (!weatherProblem_) weatherProblem_ = "city";
+    return null;
+  }
   found.query = city;
   props.setProperty("weatherPlace", JSON.stringify(found));
   return found;
@@ -205,6 +228,7 @@ function getForecast_() {
       (s.units === "F" ? "fahrenheit" : "celsius"),
   );
   const fc = shapeForecast_(raw, place, s.units);
+  if (!fc && !weatherProblem_) weatherProblem_ = "service";
   if (fc) cache.put(key, JSON.stringify(fc), WEATHER_CACHE_SECONDS);
   return fc;
 }

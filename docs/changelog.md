@@ -5,6 +5,7 @@
 
 [Docs home](./)
 
+- v0.14.0 · 2026-12-08 · Weather problems are now shown on the homepage with a reason and a Settings button, instead of the section silently disappearing
 - v0.13.0 · 2026-12-08 · Release script forces the clasp push so a manifest change is never silently skipped
 - v0.12.0 · 2026-12-08 · Settings card (home city, units, weather on/off, status) and weather from Open-Meteo on the homepage and each event; adds the external-request permission, limited to Open-Meteo
 - v0.11.0 · 2026-12-08 · Round colour dots like Google Calendar's in the agenda, colour key and load bar, in place of square blocks
