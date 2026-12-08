@@ -1,0 +1,72 @@
+{
+  "timeZone": "Asia/Singapore",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      {
+        "userSymbol": "Calendar",
+        "serviceId": "calendar",
+        "version": "v3"
+      },
+      {
+        "userSymbol": "People",
+        "serviceId": "peopleapi",
+        "version": "v1"
+      },
+      {
+        "userSymbol": "Gmail",
+        "serviceId": "gmail",
+        "version": "v1"
+      }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/calendar",
+    "https://www.googleapis.com/auth/calendar.addons.execute",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.read",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.write",
+    "https://www.googleapis.com/auth/gmail.readonly",
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/directory.readonly",
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/userinfo.email"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Meeting Assistant",
+      "logoUrl": "https://lh3.googleusercontent.com/d/1pkne44ZjlroXNEL81-55xUCgN3ezCtaV",
+      "homepageTrigger": {
+        "runFunction": "onHomepage"
+      },
+      "universalActions": [
+        {
+          "label": "Recolour events",
+          "runFunction": "menuRecolour"
+        },
+        {
+          "label": "Colour new events now",
+          "runFunction": "menuColourNew"
+        },
+        {
+          "label": "Rules sheet",
+          "runFunction": "menuRules"
+        },
+        {
+          "label": "Turn automation on / off",
+          "runFunction": "menuAutomation"
+        },
+        {
+          "label": "About",
+          "runFunction": "menuAbout"
+        }
+      ]
+    },
+    "calendar": {
+      "currentEventAccess": "READ_WRITE",
+      "eventOpenTrigger": {
+        "runFunction": "onCalendarEventOpen"
+      }
+    }
+  }
+}

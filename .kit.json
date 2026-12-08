@@ -1,0 +1,7 @@
+{
+  "components": {
+    "test-mocks": {
+      "files": ["tests/as-mocks.js"]
+    }
+  }
+}
