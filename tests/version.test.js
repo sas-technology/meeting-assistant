@@ -16,4 +16,16 @@ assert.ok(
     .includes("v" + pkg.version),
   "CHANGELOG missing current version",
 );
+// The docs site's changelog page carries the same entries as CHANGELOG.md
+const body = (file) =>
+  fs
+    .readFileSync(path.join(__dirname, "..", file), "utf8")
+    .split("\n")
+    .filter((l) => l.startsWith("- v"))
+    .join("\n");
+assert.strictEqual(
+  body("docs/changelog.md"),
+  body("CHANGELOG.md"),
+  "docs/changelog.md out of step with CHANGELOG.md (use npm run bump)",
+);
 console.log("version ok v" + v);
