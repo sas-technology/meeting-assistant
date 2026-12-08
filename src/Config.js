@@ -63,9 +63,9 @@ const DECLINED_COLOUR = "Graphite";
 // Closest Google colours to the SAS palette.
 const DEFAULT_CATEGORIES = [
   ["Leadership & 1:1s", "Blueberry"], // ≈ SAS Blue
-  ["Toddle / LMS", "Tomato"], // ≈ SAS Red
+  ["Learning platforms", "Tomato"], // ≈ SAS Red
   ["Projects & builds", "Banana"], // ≈ Eagle Yellow
-  ["Team & THC", "Peacock"], // ≈ ES azure
+  ["Team meetings", "Peacock"], // ≈ ES azure
   ["Vendors & external", "Sage"],
   ["PD & training", "Lavender"],
   ["Social", "Flamingo"],
@@ -89,11 +89,11 @@ const DEFAULT_RULES = [
     "party|celebrat|potluck|birthday|bday|farewell|baby shower|social|drinks|team lunch|dinner|photo|greeter",
   ],
   [
-    "Toddle / LMS",
+    "Learning platforms",
     "toddle|gradebook|grading|report card|standards|\\blms\\b|assignment|behaviou?r|change request|\\bcr list",
   ],
   [
-    "Team & THC",
+    "Team meetings",
     "\\bthc|technology & innovation|team meeting|all[- ]hands|stand-?up|retro|it help|help ?desk|tech walkthrough",
   ],
   [

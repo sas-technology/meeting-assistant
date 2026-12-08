@@ -6,12 +6,12 @@ const cat = (summary, eventType) =>
   app.call(`categorise_(${JSON.stringify({ summary, eventType })})`);
 
 const cases = [
-  ["Toddle daily standup", "Toddle / LMS"],
-  ["Gradebook play time", "Toddle / LMS"],
+  ["Toddle daily standup", "Learning platforms"],
+  ["Gradebook play time", "Learning platforms"],
   ["Weekly 1:1 with Sam", "Leadership & 1:1s"],
   ["Monday Morning Check-In", "Leadership & 1:1s"],
-  ["Division THCs x Central IT", "Team & THC"],
-  ["Technology & Innovation Full Team Meeting (Monthly)", "Team & THC"],
+  ["Division THCs x Central IT", "Team meetings"],
+  ["Technology & Innovation Full Team Meeting (Monthly)", "Team meetings"],
   ["EdTech Impact Walk Through", "Vendors & external"],
   ["Google Technical Community - Call - Option 1", "Vendors & external"],
   ["AI Hub Hosting/Apps Script", "Projects & builds"],
@@ -19,7 +19,7 @@ const cases = [
   ["Holiday Party Potluck", "Social"],
   ["Emerging Tech Cafe: Vibe Coding", "PD & training"],
   ["Out of office", "Personal / OOO"],
-  ["Team stand-up", "Team & THC"],
+  ["Team stand-up", "Team meetings"],
   ["Vendor demo with Example Co", "Vendors & external"],
   ["Anything", "Personal / OOO", "outOfOffice"],
 ];
@@ -54,11 +54,11 @@ assert.strictEqual(
 );
 assert.strictEqual(
   cat("Toddle daily standups"),
-  "Toddle / LMS",
+  "Learning platforms",
   "must be a whole-word prefix",
 );
 app.call(`saveTitleOverride_("Toddle daily standup", null)`);
-assert.strictEqual(cat("Toddle daily standup"), "Toddle / LMS");
+assert.strictEqual(cat("Toddle daily standup"), "Learning platforms");
 
 assert.strictEqual(
   app.call(
