@@ -5,7 +5,7 @@
 
 [Docs home](./)
 
-- v0.15.0 · 2026-12-09 · npm run push and watch now force the clasp push, so a manifest change (new OAuth scope, URL allowlist) is never silently skipped
+- v0.15.0 · 2026-12-09 · npm run push and watch now force the clasp push, so a manifest change (new OAuth scope, URL allowlist) is never silently skipped; new authorize function grants the weather permission from the editor
 - v0.14.0 · 2026-12-08 · Weather problems are now shown on the homepage with a reason and a Settings button, instead of the section silently disappearing
 - v0.13.0 · 2026-12-08 · Release script forces the clasp push so a manifest change is never silently skipped
 - v0.12.0 · 2026-12-08 · Settings card (home city, units, weather on/off, status) and weather from Open-Meteo on the homepage and each event; adds the external-request permission, limited to Open-Meteo
