@@ -155,6 +155,19 @@ function fetchJson_(url) {
   }
 }
 
+/**
+ * Run this once from the Apps Script editor (select "authorize", then Run) to grant the
+ * external-request permission. fetchJson_ catches permission errors, so the editor never
+ * prompts when you run the add-on's own functions; this one has no try/catch, so it does.
+ */
+function authorize() {
+  const res = UrlFetchApp.fetch(
+    "https://geocoding-api.open-meteo.com/v1/search?name=Singapore&count=1",
+    { muteHttpExceptions: true },
+  );
+  console.log("Weather permission OK (HTTP " + res.getResponseCode() + ")");
+}
+
 /** Pure: a plain-words reason and fix for a weather problem code. */
 function weatherProblemText_(problem) {
   if (problem === "permission")

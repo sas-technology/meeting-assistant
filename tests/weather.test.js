@@ -303,4 +303,20 @@ assert.ok(app.triggers.length > 0, "automation toggled on");
 app.call("handleSettingsAutomation()");
 assert.strictEqual(app.triggers.length, 0, "and back off");
 
+// authorize(): reaches Open-Meteo and, unlike fetchJson_, lets a permission error through so the editor prompts
+app = makeApp({ fetch: okFetch });
+app.call("authorize()");
+assert.ok(
+  app.fetched.some((u) =>
+    u.startsWith("https://geocoding-api.open-meteo.com/"),
+  ),
+  "authorize calls Open-Meteo",
+);
+app = makeApp({
+  fetch: () => {
+    throw new Error("You do not have permission to call UrlFetchApp.fetch");
+  },
+});
+assert.throws(() => app.call("authorize()"), /permission/);
+
 console.log("weather ok");
