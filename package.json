@@ -1,6 +1,6 @@
 {
   "name": "meeting-assistant",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "description": "SAS Google Calendar add-on: colour categories, key attendees + emails, daily load",
   "engines": {
@@ -10,8 +10,8 @@
     "setup": "bash tools/setup.sh",
     "test": "node tests/run.js",
     "check": "python3 tools/pii_scan.py && python3 tools/check_pages.py",
-    "push": "npm test && clasp push",
-    "watch": "clasp push --watch",
+    "push": "npm test && clasp push --force",
+    "watch": "clasp push --force --watch",
     "open": "clasp open-script",
     "logs": "clasp logs --watch",
     "bump": "node tools/bump.js",
