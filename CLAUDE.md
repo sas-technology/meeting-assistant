@@ -52,6 +52,8 @@ to match (only these 8 exist).
 ## Releasing
 
 - One CHANGELOG entry per version (`npm run bump` writes it). Cut a release once the PRs are merged to `main`.
+- Releases are deployed by the shared EdTech account, not a personal one: run `clasp login` as that
+  account before `npm run release`.
 - After every release, push to Apps Script: `npm run release` (tests, `clasp push`, then a numbered
   Apps Script version named `v<package.json version>`). Run it from an up-to-date `main`.
 - `npm run release` uses `clasp push --force`. Without it, clasp silently skips a push that changes

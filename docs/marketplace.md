@@ -177,8 +177,9 @@ After install:
 
 These are not changed in this PR.
 
-- **Script ownership.** The script and GCP project belong to whoever creates them. Consider a
-  shared T&I owner account or a shared-drive-owned project so the add-on survives a staff change.
+- **Script ownership. Decided:** from v0.16.0, every release is deployed by the shared EdTech
+  account, not a personal one, so the add-on survives a staff change. Sign clasp in as that
+  account before `npm run release`, and give it owner access to the script and the GCP project.
 - **Logo hosting.** `logoUrl` in `src/appsscript.json` in the repository points at a file in the owner's My Drive.
   Moving it to a shared location avoids a broken logo if that file is removed.
 - **Broad scopes.** `calendar`, `gmail.readonly` and `spreadsheets` are wide. Check with IT and the
