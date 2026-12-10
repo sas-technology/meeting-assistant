@@ -52,6 +52,8 @@ to match (only these 8 exist).
 ## Releasing
 
 - One CHANGELOG entry per version (`npm run bump` writes it). Cut a release once the PRs are merged to `main`.
+- Releases are deployed by the shared EdTech account, not a personal one: run `clasp login` as that
+  account before `npm run release`.
 - After every release, push to Apps Script: `npm run release` (tests, `clasp push`, then a numbered
   Apps Script version named `v<package.json version>`). Run it from an up-to-date `main`.
 - `npm run release` uses `clasp push --force`. Without it, clasp silently skips a push that changes
@@ -62,6 +64,7 @@ to match (only these 8 exist).
 
 ## Next up
 
-- Private Google Workspace Marketplace listing: the kit is in `marketplace/` (icons, store text,
-  setup notes). Still to do by hand: the 220x140 banner, the screenshots, the GCP project and the
-  IT install. Steps marked **Confirm** there are unchecked against the live console.
+- Private Google Workspace Marketplace listing: the kit is in `marketplace/` (icons, banner) and
+  `docs/marketplace.md` (store text, setup notes). The GCP project already exists. Still to do by
+  hand: turn on GitHub Pages (the listing's terms, privacy and support links point at it), the
+  screenshots, linking the script to the GCP project, and the IT install.
