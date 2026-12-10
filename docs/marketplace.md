@@ -8,16 +8,18 @@
 Everything needed to publish Meeting Assistant as a **private** Google Workspace Marketplace app
 for the SAS domain, and to have IT install it for the T&I group or OU.
 
-Nothing here has been run against the live GCP project or Admin console yet. Items marked
-**Confirm** are limits and menu names recalled from Google's documentation and should be checked
-against the console form when you reach that step.
+The store listing limits below were checked against Google's
+[Create a store listing](https://developers.google.com/workspace/marketplace/create-listing) page
+on 11 December 2026. Items still marked **Confirm** are console menu names or policy points to
+check when you reach that step.
 
 ## Contents
 
-| Path                                   | What                                                           |
-| -------------------------------------- | -------------------------------------------------------------- |
-| `marketplace/icons/` in the repository | App icon at 32, 48, 96 and 128 px (square PNG, from `assets/`) |
-| This page                              | Store listing text, screenshot checklist, setup and IT notes   |
+| Path                                               | What                                                           |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| `marketplace/icons/` in the repository             | App icon at 32, 48, 96 and 128 px (square PNG, from `assets/`) |
+| `marketplace/meeting-assistant-banner-220x140.png` | Application card banner                                        |
+| This page                                          | Store listing text, screenshot checklist, setup and IT notes   |
 
 The 96 px file is the same image already used as the add-on logo. The 32, 48 and 128 px files are
 resampled from `assets/meeting-assistant-256.png`.
@@ -26,7 +28,7 @@ resampled from `assets/meeting-assistant-256.png`.
 
 **Name:** Meeting Assistant
 
-**Short description** (about 150 characters; **Confirm** the console limit):
+**Short description** (200 characters at most; this one is 145):
 
 > Colour-codes your Calendar by category, shows key attendees and recent emails on each event, and adds the campus visitor-pass guest in one click.
 
@@ -51,18 +53,31 @@ resampled from `assets/meeting-assistant-256.png`.
 >
 > Built by Technology & Innovation for SAS. Available to the SAS domain only.
 
-**Category:** Productivity (**Confirm** against the category list in the console).
+**Category:** Productivity (**Confirm** it is in the console's list; Google's page does not list the categories).
 
-**Support:** the T&I help address or ticket form. Use the real one when filling in the console;
-it is deliberately not stored in this repo.
+**Application name:** must match the name on the OAuth consent screen, 50 characters at most, and must not include "Google".
+
+## Support links
+
+All three are required for every listing, private ones included. They point at this docs site, so
+GitHub Pages must be on first.
+
+| Field            | Page                      |
+| ---------------- | ------------------------- |
+| Terms of service | [Terms of use](terms)     |
+| Privacy policy   | [Privacy policy](privacy) |
+| Support          | [Support](support)        |
+
+The support page names the help desk without an email address; the real T&I address is
+deliberately not stored in this repo.
 
 ## Graphics
 
-| Asset             | Size                        | Status                                               |
-| ----------------- | --------------------------- | ---------------------------------------------------- |
-| Application icons | 32, 48, 96, 128 px          | Done: `marketplace/icons/`                           |
-| Card banner       | 220 x 140 px (**Confirm**)  | To make: icon on SAS Blue, no text smaller than 14px |
-| Screenshots       | 1280 x 800 px (**Confirm**) | To capture: see checklist                            |
+| Asset             | Size                                                                                         | Status                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Application icons | 32, 48, 96, 128 px                                                                           | Done: `marketplace/icons/`                               |
+| Card banner       | 220 x 140 px                                                                                 | Done: `marketplace/meeting-assistant-banner-220x140.png` |
+| Screenshots       | 1280 x 800 px (640 x 400 and 2560 x 1600 also accepted); 1 to 10, full bleed, square corners | To capture: see checklist                                |
 
 ## Screenshot checklist
 
@@ -83,11 +98,11 @@ visitor-pass address; use a placeholder when showing the Campus access card.
 
 ## Setup: GCP project
 
-The add-on currently runs on the default Apps Script project. A Marketplace listing needs a
-**standard** Google Cloud project instead.
+A Marketplace listing needs a **standard** Google Cloud project instead of the default Apps Script
+one. SAS already has a GCP project for this, so there is nothing to create.
 
-1. In the Google Cloud console, create a project under the SAS organisation (for example
-   `meeting-assistant`). Note the **project number** (not the ID).
+1. In the Google Cloud console, open the existing project and copy its **project number** (not
+   the ID) from the dashboard.
 2. In the Apps Script editor, open **Project Settings**, then **Change project**, and paste the
    project number. The script owner must have access to the project.
 3. In the GCP project, enable these APIs (**Confirm** the list against the manifest):

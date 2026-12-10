@@ -128,7 +128,9 @@ assert.ok(bar(361).includes("#ab162b"), "red above six hours");
 assert.ok(bar(300).includes("#001e5f"), "blue at or below six hours");
 
 // Homepage dashboard: agenda rows carry the category, footer has both actions, empty day is calm
-const today = new Date().toISOString().slice(0, 10);
+// Today in Singapore (the script's time zone), not UTC: between midnight and 8am SGT the UTC
+// date is still yesterday, which put these events on the wrong day.
+const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 const at = (h, m) =>
   today +
   "T" +

@@ -31,3 +31,11 @@ defaults:
       path: privacy.md
     values:
       title: Privacy policy
+  - scope:
+      path: terms.md
+    values:
+      title: Terms of use
+  - scope:
+      path: support.md
+    values:
+      title: Support

@@ -62,6 +62,7 @@ to match (only these 8 exist).
 
 ## Next up
 
-- Private Google Workspace Marketplace listing: the kit is in `marketplace/` (icons, store text,
-  setup notes). Still to do by hand: the 220x140 banner, the screenshots, the GCP project and the
-  IT install. Steps marked **Confirm** there are unchecked against the live console.
+- Private Google Workspace Marketplace listing: the kit is in `marketplace/` (icons, banner) and
+  `docs/marketplace.md` (store text, setup notes). The GCP project already exists. Still to do by
+  hand: turn on GitHub Pages (the listing's terms, privacy and support links point at it), the
+  screenshots, linking the script to the GCP project, and the IT install.
