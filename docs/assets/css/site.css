@@ -1,72 +1,9 @@
-/* SAS design system: wireframe look. Token values from the SAS design system; light theme only. */
-:root {
-  --color-bg: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-surface-navy: #001e5f;
-  --color-on-dark: #ffffff;
-  --color-text: #1b2130;
-  --color-text-muted: #5a5b5f;
-  --color-divider: rgba(27, 33, 48, 0.16);
-  --color-divider-on-dark: rgba(255, 255, 255, 0.24);
-  --color-border-control: #767a85;
-  --color-accent: #001e5f;
-  --color-accent-800: #283e6f;
-  --color-accent-tint: #eff6ff;
-  --color-accent-tint-strong: #d9e8ff;
-  --color-accent-2: #ab162b;
-  --color-accent-2-800: #76161f;
-  --color-accent-2-tint: #ffeeed;
-  --color-accent-2-tint-strong: #ffd9d6;
-  --color-yellow-brand: #906a00;
-  --color-yellow-on-dark: #fabc00;
-  --color-secondary-sunflower: #fdc013;
-  --color-yellow-tint: #fee6a1;
-  --font-heading: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-  --shadow-sm:
-    0 1px 2px rgba(27, 33, 48, 0.08), 0 2px 8px rgba(27, 33, 48, 0.05);
-  --shadow-md:
-    0 2px 6px rgba(27, 33, 48, 0.07), 0 10px 28px rgba(27, 33, 48, 0.1);
-}
+/* Docs-site glue on top of the SAS design system (sas/tokens.css and sas/bundle.css).
+   Every colour, space, radius and shadow here is a design system token. Components come
+   from the bundle: .shell, .card, .tag, .btn, .surface-navy, .frame-accent, .elev-sm. */
 
-* {
-  box-sizing: border-box;
-}
-html {
-  background: var(--color-bg);
-}
 body {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--color-text);
-  background: var(--color-bg);
-}
-.wrap {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-}
-a {
-  color: var(--color-accent);
-}
-a:hover {
-  color: var(--color-accent-2);
-}
-:focus-visible {
-  outline: 2px solid rgba(0, 30, 95, 0.7);
-  outline-offset: 2px;
 }
 .skip {
   position: absolute;
@@ -75,313 +12,215 @@ a:hover {
 .skip:focus {
   left: var(--space-4);
   top: var(--space-4);
+  z-index: 10;
   background: var(--color-surface);
   border-radius: var(--radius-pill);
   padding: var(--space-2) var(--space-4);
-  z-index: 10;
 }
 
-/* Header */
-.top {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-divider);
-}
-.top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
-}
-.brand {
+/* Header: brand on the left, nav as pills on the right */
+.site-brand {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-heading);
-  font-size: 25px;
-  line-height: 1.04;
   color: var(--color-accent);
   text-decoration: none;
 }
-.brand img {
+.site-brand img {
   display: block;
   border-radius: var(--radius-md);
 }
-nav {
+.site-nav {
+  margin-inline-start: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
 }
-nav a {
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  padding: var(--space-2) var(--space-4);
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
 }
-nav a:hover {
-  color: var(--color-accent-800);
+.site-nav a:hover {
   background: var(--color-accent-tint);
+  color: var(--color-accent-800);
 }
-nav a[aria-current="page"] {
-  color: var(--color-on-dark);
+.site-nav a[aria-current="page"] {
   background: var(--color-accent);
-  border-color: var(--color-accent);
+  color: var(--color-bg);
 }
 
-/* Content */
-main {
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-8);
+/* Main column */
+.site-main {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 .crumb {
-  font-size: 13px;
-  margin: 0 0 var(--space-4);
+  margin: 0;
+  font-size: 0.8125rem;
 }
-.content {
-  background: var(--color-surface);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-lg);
+.site-main > .card {
   padding: var(--space-8);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
 }
-.home .content {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
+
+/* Prose: Markdown pages */
+.prose {
+  display: block;
 }
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: 0.005em;
+.prose h1,
+.prose h2,
+.prose h3 {
   color: var(--color-accent);
-  margin: var(--space-8) 0 var(--space-4);
+  margin: var(--space-8) 0 var(--space-3);
+  line-height: 1.04;
 }
-h1 {
-  font-size: 42px;
+.prose h1 {
   margin-top: 0;
 }
-h2 {
-  font-size: 32px;
+.prose h3 {
+  font-size: 1.5625rem;
 }
-h3 {
-  font-size: 25px;
-}
-h4 {
+.prose h4 {
   color: var(--color-accent-2);
 }
-p,
-ul,
-ol,
-table,
-pre,
-blockquote {
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose blockquote {
   margin: 0 0 var(--space-4);
 }
-li {
+.prose li {
   margin-bottom: var(--space-2);
 }
-li::marker {
+.prose li::marker {
   color: var(--color-accent-2);
 }
-blockquote {
+.prose blockquote {
   background: var(--color-accent-tint);
   border: 1px solid var(--color-accent-tint-strong);
   border-radius: var(--radius-sm);
   padding: var(--space-4) var(--space-6);
   color: var(--color-accent-800);
 }
-code,
-pre {
+.prose code,
+.prose pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 0.8125rem;
   background: var(--color-bg);
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-sm);
 }
-code {
-  padding: 1px var(--space-1);
+.prose code {
+  padding: 0 var(--space-1);
   color: var(--color-accent-800);
 }
-pre {
+.prose pre {
   padding: var(--space-4);
   overflow-x: auto;
 }
-pre code {
+.prose pre code {
   border: 0;
   padding: 0;
   background: transparent;
   color: var(--color-text);
 }
-table {
+/* Markdown tables follow the design system's .table, in a 4px wrapper */
+.prose table {
+  display: block;
   width: 100%;
+  overflow-x: auto;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 14px;
-  display: block;
-  overflow-x: auto;
+  margin: 0 0 var(--space-4);
+  font-size: 0.875rem;
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-sm);
 }
-th,
-td {
-  border-right: 1px solid var(--color-divider);
-  border-bottom: 1px solid var(--color-divider);
-  padding: var(--space-2) var(--space-4);
+.prose th {
   text-align: left;
-  vertical-align: top;
-}
-th:last-child,
-td:last-child {
-  border-right: 0;
-}
-tr:last-child td {
-  border-bottom: 0;
-}
-tbody tr:nth-child(even) td {
-  background: var(--color-accent-tint);
-}
-th {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   background: var(--color-surface-navy);
   color: var(--color-on-dark);
-  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+}
+.prose td {
+  padding: var(--space-2) var(--space-4);
+  vertical-align: top;
+  border-top: 1px solid var(--color-divider);
+}
+.prose tbody tr:nth-child(even) td {
+  background: var(--color-accent-tint);
 }
 
-/* Tags: small pill labels in three colour variants */
-.tag,
-.card .kicker {
-  display: inline-flex;
-  align-items: center;
-  font-size: 11px;
+/* Landing page */
+.hero {
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  gap: var(--space-4);
+  margin: 0 0 var(--margin);
+}
+.hero h1 {
+  margin: 0;
+  font-size: 3.5rem;
+  color: var(--color-on-dark);
+}
+.hero p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.0625rem;
+}
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-tight);
+}
+.hero .btn-secondary {
+  border-color: var(--color-divider-on-dark);
+}
+.tag {
+  align-self: flex-start;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-accent-tint-strong);
-  background: var(--color-accent-tint);
-  color: var(--color-accent-800);
-  margin: 0 0 var(--space-3);
 }
-.tag-accent-2,
-.card .kicker.tag-accent-2 {
-  background: var(--color-accent-2-tint);
-  border-color: var(--color-accent-2-tint-strong);
-  color: var(--color-accent-2-800);
-}
-.tag-yellow,
-.card .kicker.tag-yellow {
-  background: var(--color-yellow-tint);
-  border-color: var(--color-secondary-sunflower);
-  color: var(--color-text);
-}
-
-/* Landing page: hero and cards */
-.hero {
-  background: var(--color-surface-navy);
-  color: var(--color-on-dark);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  margin-bottom: var(--space-6);
-  box-shadow: var(--shadow-md);
-}
-.hero h1 {
-  color: var(--color-on-dark);
-  font-size: 56px;
-}
-.hero p {
-  max-width: 60ch;
-  font-size: 17px;
-}
-.hero p.tag {
-  font-size: 11px;
-}
-.hero .tag {
-  background: var(--color-yellow-on-dark);
-  border-color: var(--color-yellow-on-dark);
+.surface-navy .tag-yellow {
+  background: var(--color-secondary-sunflower);
   color: var(--color-accent);
-}
-.hero a.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  padding: var(--space-2) var(--space-6);
-  border-radius: var(--radius-pill);
-  background: var(--color-on-dark);
-  color: var(--color-accent);
-  border: 1px solid var(--color-on-dark);
-}
-.hero a.btn.ghost {
-  background: transparent;
-  color: var(--color-on-dark);
-  border-color: var(--color-divider-on-dark);
-  margin-left: var(--space-2);
-}
-.hero a.btn:hover {
-  background: var(--color-accent-tint-strong);
-  color: var(--color-accent);
-}
-.hero a.btn.ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--color-on-dark);
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--gap);
+  margin: 0 0 var(--margin);
 }
-.card {
-  position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-md);
+.grid .card {
   padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
 }
-.card.accent {
-  border-color: var(--color-accent);
-}
-.card.accent-2 {
-  border-color: var(--color-accent-2);
-}
-.card.accent-2 h3 {
-  color: var(--color-accent-2);
-}
-.card.navy {
-  background: var(--color-surface-navy);
-  border-color: var(--color-surface-navy);
-  color: var(--color-on-dark);
-}
-.card.navy h3 {
-  color: var(--color-on-dark);
-}
-.card.navy .kicker {
-  background: var(--color-yellow-on-dark);
-  border-color: var(--color-yellow-on-dark);
+.grid .card-title {
+  margin: 0;
+  font-size: 1.5625rem;
   color: var(--color-accent);
 }
-.card h3 {
-  font-size: 25px;
-  margin: 0 0 var(--space-2);
+.grid .frame-accent-2 .card-title {
+  color: var(--color-accent-2);
 }
-.card p {
-  font-size: 13px;
-  margin: 0;
+.grid .surface-navy .card-title {
+  color: var(--color-on-dark);
 }
 a.card {
-  display: block;
   text-decoration: none;
   color: var(--color-text);
   transition:
@@ -389,44 +228,16 @@ a.card {
     box-shadow 0.15s;
 }
 a.card:hover {
-  border-color: var(--color-accent);
+  --frame-color: var(--color-accent);
   box-shadow: var(--shadow-md);
-  color: var(--color-text);
-}
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-4) 0 0;
-}
-.swatches span {
-  font-size: 12px;
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-pill);
-  padding: 2px var(--space-3);
-}
-
-/* Footer */
-.foot {
-  border-top: 1px solid var(--color-divider);
-  background: var(--color-surface);
-  font-size: 13px;
-  color: var(--color-text-muted);
-}
-.foot p {
-  margin: var(--space-4) 0;
 }
 
 @media (max-width: 600px) {
-  .content,
+  .site-main > .card,
   .hero {
     padding: var(--space-6);
   }
   .hero h1 {
-    font-size: 42px;
-  }
-  .hero a.btn.ghost {
-    margin-left: 0;
-    margin-top: var(--space-2);
+    font-size: 2.625rem;
   }
 }

@@ -30,13 +30,22 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
     />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/sas/tokens.css' | relative_url }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/sas/bundle.css' | relative_url }}"
+    />
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <div class="wrap top-row">
-        <a class="brand" href="{{ '/' | relative_url }}">
+    <div class="shell no-sidebar no-rail">
+      <header class="shell-header">
+        <a class="shell-brand site-brand" href="{{ '/' | relative_url }}">
           <img
             src="{{ '/assets/meeting-assistant-128.png' | relative_url }}"
             alt=""
@@ -45,7 +54,7 @@
           />
           <span>Meeting Assistant</span>
         </a>
-        <nav aria-label="Docs">
+        <nav class="site-nav" aria-label="Docs">
           <a
             href="{{ '/guide' | relative_url }}"
             aria-current="{% if page.url contains '/guide' %}page{% else %}false{% endif %}"
@@ -77,24 +86,30 @@
             >Privacy</a
           >
         </nav>
-      </div>
-    </header>
-    <main id="main" class="wrap{% if page.url == '/' %} home{% endif %}">
-      {% if page.url != '/' %}
-      <p class="crumb"><a href="{{ '/' | relative_url }}">Docs home</a></p>
-      {% endif %}
-      <article class="content">{{ content }}</article>
-    </main>
-    <footer class="foot">
-      <div class="wrap">
-        <p>
-          Built by SAS Technology &amp; Innovation.
-          <a href="{{ '/privacy' | relative_url }}">Privacy policy</a> ·
-          <a href="{{ '/terms' | relative_url }}">Terms</a> ·
-          <a href="{{ '/support' | relative_url }}">Support</a> ·
+      </header>
+      <main
+        id="main"
+        class="shell-main site-main{% if page.url == '/' %} home{% endif %}"
+      >
+        {% if page.url != '/' %}
+        <p class="crumb"><a href="{{ '/' | relative_url }}">Docs home</a></p>
+        <article class="card elev-sm prose">{{ content }}</article>
+        {% else %}
+        <article class="prose">{{ content }}</article>
+        {% endif %}
+      </main>
+      <footer class="shell-footer">
+        <p>Built by SAS Technology &amp; Innovation.</p>
+        <nav aria-label="Site">
+          <a href="{{ '/privacy' | relative_url }}">Privacy policy</a>
+          <a href="{{ '/terms' | relative_url }}">Terms</a>
+          <a href="{{ '/support' | relative_url }}">Support</a>
           <a href="{{ '/changelog' | relative_url }}">Changelog</a>
-        </p>
-      </div>
-    </footer>
+          <a href="https://github.com/sas-technology/meeting-assistant"
+            >GitHub</a
+          >
+        </nav>
+      </footer>
+    </div>
   </body>
 </html>
