@@ -13,6 +13,8 @@
       url: /guide
     - title: Rules and categories
       url: /rules
+    - title: Store listing
+      url: /store-listing
 - section: Admin and IT
   pages:
     - title: Marketplace and IT setup

@@ -25,6 +25,8 @@ resampled from `assets/meeting-assistant-256.png`.
 
 ## Store listing text
 
+The same text is on the site as the [Store listing](store-listing) page.
+
 **Name:** Meeting Assistant
 
 **Short description** (200 characters at most; this one is 145):
