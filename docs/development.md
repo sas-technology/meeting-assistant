@@ -6,7 +6,9 @@
 [Docs home](./)
 
 Meeting Assistant is a Google Calendar add-on written in Apps Script (V8), built on the SAS apps
-kit layout. The source is in a private SAS Technology repository.
+kit layout. The source is public at
+[github.com/sas-technology/meeting-assistant](https://github.com/sas-technology/meeting-assistant)
+under the MIT licence.
 
 ## Layout
 

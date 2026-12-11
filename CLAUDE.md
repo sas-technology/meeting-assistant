@@ -17,7 +17,8 @@ Read `README.md` for features and layout, `AGENTS.md` for the org rules.
 
 - `main` is protected: every change goes through a PR from a branch
   (`bfawcett/<short-description>`). Fill in `.github/PULL_REQUEST_TEMPLATE.md`.
-  A human approves and merges; agents never merge.
+  The org ruleset needs no approving review: a PR merges once every required check is green
+  (squash auto-merge is fine when the owner asks). Never `--admin` or bypass the ruleset.
 - Required checks: Org lint (Prettier 3 on changed files, markdownlint MD060 table spacing),
   Release version check, PR metadata, Repo standards, All checks green.
 - Run `npx prettier@3 --write` on changed files before committing.

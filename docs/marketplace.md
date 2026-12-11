@@ -5,6 +5,7 @@
 
 [Docs home](./)
 
+The code is public, but the add-on itself is published as a **private** listing.
 Everything needed to publish Meeting Assistant as a **private** Google Workspace Marketplace app
 for the SAS domain, and to have IT install it for the T&I group or OU.
 
@@ -153,7 +154,7 @@ In the GCP project, open **Google Workspace Marketplace SDK**.
 2. **Store Listing**: paste the text above, upload the icons and banner, add the screenshots,
    pick the category and language.
 3. **Publish**. Private apps are expected to publish without Google review (**Confirm**).
-   A privacy policy link is asked for: use the [privacy policy](privacy) page on this site, once Pages is on. A terms link may also be asked for; if so, point it at SAS's own pages.
+   Use the three support links above.
 
 ## Setup: IT install for T&I
 
