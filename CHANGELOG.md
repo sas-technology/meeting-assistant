@@ -1,5 +1,6 @@
 # Changelog
 
+- v0.17.0 · 2026-12-11 · MIT licence; docs site rebuilt on the SAS design system with a section sidebar, search, "On this page" and a Get started page
 - v0.16.0 · 2026-12-10 · Marketplace listing gaps: card banner, Terms and Support pages, setup notes for the existing GCP project
 - v0.15.0 · 2026-12-09 · npm run push and watch now force the clasp push, so a manifest change (new OAuth scope, URL allowlist) is never silently skipped; new authorize function grants the weather permission from the editor
 - v0.14.0 · 2026-12-08 · Weather problems are now shown on the homepage with a reason and a Settings button, instead of the section silently disappearing

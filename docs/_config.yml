@@ -39,3 +39,11 @@ defaults:
       path: support.md
     values:
       title: Support
+  - scope:
+      path: getting-started.md
+    values:
+      title: Get started
+  - scope:
+      path: store-listing.md
+    values:
+      title: Store listing

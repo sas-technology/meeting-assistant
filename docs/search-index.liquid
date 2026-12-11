@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /search.json
+---
+[
+{%- assign first = true -%}
+{%- for sec in site.data.nav -%}{%- for p in sec.pages -%}
+{%- assign doc = nil -%}
+{%- for d in site.pages -%}{%- assign du = d.url | remove: ".html" -%}{%- if du == "/index" -%}{%- assign du = "/" -%}{%- endif -%}{%- if du == p.url -%}{%- assign doc = d -%}{%- endif -%}{%- endfor -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+{"title":{{ p.title | jsonify }},"section":{{ sec.section | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ doc.content | markdownify | strip_html | normalize_whitespace | truncate: 6000 | jsonify }}}
+{%- endfor -%}{%- endfor -%}
+]

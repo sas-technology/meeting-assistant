@@ -1,0 +1,329 @@
+/* Copied from the SAS design system (https://claude.ai/artifact/E2qY8xwUitXr4YfwqercBj), as of 11 December 2026. Only formatted with Prettier, with all-digit hex colours written as rgb() so the PII scan passes; do not edit here: update the design system and copy again. */
+/* SAS — generated from tokens.json */
+:root,
+[data-theme="light"] {
+  --color-bg: #f5f5f5; /* Default page background: the lowest surface (grey). Containers sit above it in `color-surface`. Also the text color on solid `color-accent` fills. */
+  --color-surface: #ffffff; /* Container fill above the grey page ground: cards, dialogs, panels, inputs. White in light, #1b1c20 in dark. */
+  --color-surface-navy: #001e5f; /* Dark navy container fill (SAS Blue) for emphasis, hero panels and inverse sections. Text, kickers, marks and borders inside switch to `color-on-dark` / `color-divider-on-dark`. */
+  --color-surface-black: rgb(
+    0 0 0
+  ); /* Black container fill for high-contrast inverse sections, media and stat panels. Same on-dark rules as `color-surface-navy`. */
+  --color-on-dark: #ffffff; /* Text, icons and the primary-button fill inside navy or black containers (about 16:1 on navy, 21:1 on black). */
+  --color-divider-on-dark: rgba(
+    255,
+    255,
+    255,
+    0.24
+  ); /* Hairline borders, rules and corner marks inside navy or black containers. */
+  --color-text: #1b2130; /* Body and heading text on `color-bg` and `color-surface` (about 15:1 and 13:1). Muted text is this color at 55–70% alpha; at 55% on `color-bg` it is about 3.6:1, so keep it to 3:1 uses such as captions at large size and chrome. */
+  --color-divider: rgba(
+    27,
+    33,
+    48,
+    0.16
+  ); /* Default hairline for every border and rule: card, button, input, table header and blueprint frames (`color-text` at 16%). Borders are always 1px on all four sides in one color. A frame may take `color-accent` or `color-accent-2` instead, on the whole border, never on a single side. */
+  --color-accent: #001e5f; /* SAS Blue (Pantone 2757 C; CMYK 100 89 36 31; RGB 0 30 95). Primary brand color, with SAS Red the main color on any collateral: primary button fill, links, kicker text, focus border on inputs, wordmark ink. 14:1 on `color-bg`. Also the High School division color. */
+  --color-accent-2: #ab162b; /* SAS Red (Pantone 187 C; CMYK 22 100 78 16; RGB 171 22 43). Main brand color beside SAS Blue. About 6.6:1 on `color-bg`. Also the Middle School division color. Brand fill only. As text or a control border use color-invalid (dark theme 2.5:1 on color-bg). */
+  --color-yellow: #8a6500; /* Accessible yellow for text, icons and thin lines: 4.9:1 on color-bg in light, 10.6:1 in dark. For the exact brand fill use color-yellow-brand. */
+  --color-yellow-brand: #906a00; /* Exact Eagle Yellow (Pantone 3514 C; RGB 250 188 0) for fills, the shield and accents on navy or black. Not for text on light backgrounds (1.5:1 on color-bg); use color-yellow there. */
+  --color-neutral-100: #f5f5f5; /* Neutral ramp step 100. Greys for borders, fills and disabled states. */
+  --color-neutral-200: #e6e8ec; /* Neutral ramp step 200. Greys for borders, fills and disabled states. */
+  --color-neutral-300: #d1d4d8; /* Neutral ramp step 300. Greys for borders, fills and disabled states. */
+  --color-neutral-400: #b6b8bc; /* Neutral ramp step 400. Greys for borders, fills and disabled states. */
+  --color-neutral-500: #989a9e; /* Neutral ramp step 500. Greys for borders, fills and disabled states. */
+  --color-neutral-600: #6d6f72; /* Neutral ramp step 600. Greys for borders, fills and disabled states. */
+  --color-neutral-700: #5a5b5f; /* Neutral ramp step 700. Greys for borders, fills and disabled states. */
+  --color-neutral-800: #3f4144; /* Neutral ramp step 800. Greys for borders, fills and disabled states. */
+  --color-neutral-900: #292a2d; /* Neutral ramp step 900. Greys for borders, fills and disabled states. */
+  --color-text-muted: var(
+    --color-neutral-700
+  ); /* Secondary text: labels, captions, placeholders. 6.8:1 on white (light), 8.6:1 on page ground (dark). */
+  --color-border-control: #767a85; /* Border of controls (inputs, secondary buttons, chips, switches). 3.9:1 on the page ground and 4.3:1 on white; dark 4.5:1 on surface (WCAG 1.4.11 needs 3:1). Containers keep the hairline `color-divider`. */
+  --color-invalid: #ab162b; /* Invalid field border and error text. 7.3:1 on white; dark 9.1:1. Always pair with an icon and message text, never color alone. */
+  --color-accent-tint: #eff6ff; /* Tinted fill for hover, selected and tag backgrounds. Fill only, never text. Put color-accent-800 or color-text on it (9.6:1 light, 11.2:1 dark). */
+  --color-accent-tint-strong: #d9e8ff; /* Stronger tinted fill for pressed states. Fill only, never text. Put color-accent-800 on it. */
+  --color-accent-100: #526ea8; /* Accent ramp step 100. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-200: #4f6aa8; /* Accent ramp step 200. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-300: #4c67a3; /* Accent ramp step 300. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-400: #49639e; /* Accent ramp step 400. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-500: #465f98; /* Accent ramp step 500. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-600: #405a91; /* Accent ramp step 600. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-700: #33497e; /* Accent ramp step 700. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-800: #283e6f; /* Accent ramp step 800. SAS Blue ramp: 100–300 tinted fills and hovers, 500 base, 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-900: rgb(
+    22 40 80
+  ); /* Accent ramp step 900. SAS Blue ramp: 100–300 tinted fills and hovers, 500 base, 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-2-tint: #ffeeed; /* Tinted red fill for danger hover, error tag and notice backgrounds. Fill only, never text. Put color-accent-2-800 on it. */
+  --color-accent-2-tint-strong: #ffd9d6; /* Stronger tinted red fill for pressed danger states. Fill only, never text. Put color-accent-2-800 on it. */
+  --color-accent-2-100: #c2444a; /* Accent-2 ramp step 100. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-200: #be4046; /* Accent-2 ramp step 200. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-300: #bb3c42; /* Accent-2 ramp step 300. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-400: #b8383f; /* Accent-2 ramp step 400. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-500: #b5353c; /* Accent-2 ramp step 500. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-600: #a92f36; /* Accent-2 ramp step 600. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-700: #9e2c34; /* Accent-2 ramp step 700. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-800: #76161f; /* Accent-2 ramp step 800. SAS Red ramp: same step roles as the blue ramp. */
+  --color-accent-2-900: #54040f; /* Accent-2 ramp step 900. SAS Red ramp: same step roles as the blue ramp. */
+  --color-light-gray: #d6d4d3; /* Light Gray (Pantone 427 C; CMYK 19 15 16 1; RGB 214 212 211). Accent color from the primary palette, used as the eagle's feathers in the logo; fills and dividers, not text. */
+  --color-division-es: #228ec2; /* Elementary School division color (Pantone 7689 C; CMYK 78 31 0 5; RGB 34 142 194). Use for all ES communications and materials. White text on it is about 3.6:1: large text only. */
+  --color-division-ms: var(
+    --color-accent-2
+  ); /* Middle School division color: SAS Red (Pantone 187 C). */
+  --color-division-hs: var(
+    --color-accent
+  ); /* High School division color: SAS Blue (Pantone 2757 C). */
+  --color-division-general: #6d6f72; /* General Area / Central Administration division color (Pantone 424 C; CMYK 0 0 0 70; RGB 109 111 114). Also the mono gray logo ink on white. White text on it is about 5:1. */
+  --color-secondary-orange: #ee7103; /* Secondary palette, Pantone 716 C (RGB 238 113 3). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-coral: #e6413d; /* Secondary palette, Pantone 2034 C (RGB 230 65 61). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-crimson: #b60b37; /* Secondary palette, Pantone 200 C (RGB 182 11 55). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-scarlet: #c6171d; /* Secondary palette, Pantone 3517 C (RGB 198 23 29). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-magenta: #d3004e; /* Secondary palette, Pantone 2040 C (RGB 211 0 78). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-pink: #d2006a; /* Secondary palette, Pantone 226 C (RGB 210 0 106). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-purple: #c42384; /* Secondary palette, Pantone 240 C (RGB 196 35 132). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-plum: rgb(
+    135 8 89
+  ); /* Secondary palette, Pantone 228 C (RGB 135 8 89). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-azure: #008bc5; /* Secondary palette, Pantone 2393 C (RGB 0 139 197). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-cerulean: #1284ad; /* Secondary palette, Pantone 7704 C (RGB 18 132 173). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-steel: #346a83; /* Secondary palette, Pantone 7699 C (RGB 52 106 131). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-navy: rgb(
+    0 70 133
+  ); /* Secondary palette, Pantone 2186 C (RGB 0 70 133). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-teal: #2db7be; /* Secondary palette, Pantone 631 C (RGB 45 183 190). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-green: rgb(
+    0 151 84
+  ); /* Secondary palette, Pantone 340 C (RGB 0 151 84). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-forest: rgb(
+    0 113 80
+  ); /* Secondary palette, Pantone 2245 C (RGB 0 113 80). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-lime: #a2ba0f; /* Secondary palette, Pantone 390 C (RGB 162 186 15). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-sunflower: #fdc013; /* Secondary palette, Pantone 1235 C (RGB 253 192 19). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-gold: #e5af00; /* Secondary palette, Pantone 124 C (RGB 229 175 0). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-taupe: rgb(
+    137 115 99
+  ); /* Secondary palette, Pantone 4271 C (RGB 137 115 99). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-brown: #5c402c; /* Secondary palette, Pantone 2472 C (RGB 92 64 44). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-gray-light: #aeb0b3; /* Secondary palette, Pantone 4281 C (RGB 174 176 179). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-gray-mid: #97999c; /* Secondary palette, Pantone 4289 C (RGB 151 153 156). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-gray-dark: rgb(
+    129 131 134
+  ); /* Secondary palette, Pantone 4278 C (RGB 129 131 134). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-charcoal: rgb(
+    87 87 86
+  ); /* Secondary palette, Pantone 425 C (RGB 87 87 86). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --shadow-sm:
+    0 1px 2px rgba(27, 33, 48, 0.08), 0 2px 8px rgba(27, 33, 48, 0.05); /* `.elev-sm`: lowest elevation. Dark theme uses black at 35-45%. */
+  --shadow-md:
+    0 2px 6px rgba(27, 33, 48, 0.07), 0 10px 28px rgba(27, 33, 48, 0.1); /* `.elev-md`: raised cards. */
+  --shadow-lg:
+    0 6px 16px rgba(27, 33, 48, 0.1), 0 28px 64px rgba(27, 33, 48, 0.2); /* `.elev-lg` and dialogs: top elevation. */
+}
+[data-theme="dark"] {
+  --color-bg: rgb(18 19 22);
+  --color-surface: #1b1c20;
+  --color-surface-navy: #001e5f;
+  --color-surface-black: rgb(0 0 0);
+  --color-on-dark: #ffffff;
+  --color-divider-on-dark: rgba(255, 255, 255, 0.24);
+  --color-text: #e8ebf2;
+  --color-divider: rgba(232, 235, 242, 0.16);
+  --color-accent: #8fb0e3;
+  --color-accent-2: #db4a51;
+  --color-yellow: #fabc00;
+  --color-yellow-brand: #fabc00;
+  --color-neutral-100: rgb(32 34 39);
+  --color-neutral-200: #2a2d33;
+  --color-neutral-300: #373b43;
+  --color-neutral-400: #b6b8bc;
+  --color-neutral-500: #989a9e;
+  --color-neutral-600: #8a8d92;
+  --color-neutral-700: #b0b4bd;
+  --color-neutral-800: #c9ccd3;
+  --color-neutral-900: #e3e5e9;
+  --color-text-muted: var(--color-neutral-700);
+  --color-border-control: #8a8f9b;
+  --color-invalid: #f3b0b6;
+  --color-accent-tint: #1c2c4d;
+  --color-accent-tint-strong: #2c4470;
+  --color-accent-100: #eaf2ff;
+  --color-accent-200: #d4e4ff;
+  --color-accent-300: #bdd4ff;
+  --color-accent-400: #9bb8f3;
+  --color-accent-500: #7a99d8;
+  --color-accent-600: #6a86c4;
+  --color-accent-700: #8aa6e0;
+  --color-accent-800: #d9e8ff;
+  --color-accent-900: #a8c2f0;
+  --color-accent-2-tint: #3a1218;
+  --color-accent-2-tint-strong: #4d1a20;
+  --color-accent-2-100: #ffe3e4;
+  --color-accent-2-200: #ffd1d3;
+  --color-accent-2-300: #ffbab7;
+  --color-accent-2-400: #ff9290;
+  --color-accent-2-500: #ee696b;
+  --color-accent-2-600: #e8686c;
+  --color-accent-2-700: #f59a9c;
+  --color-accent-2-800: #f3b0b6;
+  --color-accent-2-900: #ffd9d6;
+  --color-light-gray: #373b43;
+  --color-division-es: #228ec2;
+  --color-division-ms: var(--color-accent-2);
+  --color-division-hs: var(--color-accent);
+  --color-division-general: #6d6f72;
+  --color-secondary-orange: #ee7103;
+  --color-secondary-coral: #e6413d;
+  --color-secondary-crimson: #b60b37;
+  --color-secondary-scarlet: #c6171d;
+  --color-secondary-magenta: #d3004e;
+  --color-secondary-pink: #d2006a;
+  --color-secondary-purple: #c42384;
+  --color-secondary-plum: rgb(135 8 89);
+  --color-secondary-azure: #008bc5;
+  --color-secondary-cerulean: #1284ad;
+  --color-secondary-steel: #346a83;
+  --color-secondary-navy: rgb(0 70 133);
+  --color-secondary-teal: #2db7be;
+  --color-secondary-green: rgb(0 151 84);
+  --color-secondary-forest: rgb(0 113 80);
+  --color-secondary-lime: #a2ba0f;
+  --color-secondary-sunflower: #fdc013;
+  --color-secondary-gold: #e5af00;
+  --color-secondary-taupe: rgb(137 115 99);
+  --color-secondary-brown: #5c402c;
+  --color-secondary-gray-light: #aeb0b3;
+  --color-secondary-gray-mid: #97999c;
+  --color-secondary-gray-dark: rgb(129 131 134);
+  --color-secondary-charcoal: rgb(87 87 86);
+}
+:root {
+  --space-1: 4px; /* Hairline offsets and the tightest control padding. Never a container inset. */
+  --space-2: 8px; /* The gap floor: between controls, labels and items; padding inside small controls (tags, rows). */
+  --space-3: 12px; /* Between a title and its body; paragraph margin. */
+  --space-4: 16px; /* The inset floor: padding inside every container, and horizontal padding of buttons and inputs. */
+  --space-5: 20px; /* Mid step between inset and section gaps; page gutter. */
+  --space-6: 24px; /* Section-level gaps and the external margin between sections. */
+  --space-8: 32px; /* Large block gaps. */
+  --gutter: 20px; /* Page gutter: shared horizontal inset of header and content column. */
+  --gap: 16px; /* Block rhythm: the one gap between sibling cards, containers and stat tiles. */
+  --touch: 44px; /* Minimum hit region for buttons, inputs and nav links. */
+  --corner-size: 0px; /* Size of the "+" corner crosses on cards, dialogs and .blueprint frames. Default 0px: no crosses. Set 11px on a component or ancestor to turn them on. */
+  --inset: 16px; /* Default internal padding of every container (cards, dialogs, nav, menus, popovers, notices). Same as space-4. */
+  --inset-tight: 8px; /* Internal padding of small controls and rows (tags, menu and result rows). Same as space-2. */
+  --gap-tight: 8px; /* The smallest gap between related controls. Same as space-2. */
+  --margin: 24px; /* Default external margin between sections of a page. Same as space-6. */
+  --radius-sm: 4px; /* Small containers: toasts, notices and table wrappers: 4px. */
+  --radius-md: 8px; /* Cards, `.blueprint` frames, the nav, menus and popovers: 8px. */
+  --radius-lg: 16px; /* Dialogs and the largest panels: 16px. */
+  --radius-input: 10px; /* Text inputs, selects and textareas: rounded 10px. Search fields are the exception: pill. */
+  --radius-pill: 999px; /* Buttons, labels, chips, badges, tags, segmented controls and search fields: pill. */
+  --font-heading: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-document:
+    "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-spirit: "Joe College", "Bebas Neue", Impact, sans-serif;
+  --font-script: "Milkshake", cursive;
+  --text-h1: 400 42px/1.04 var(--font-heading); /* Page titles. Bebas Neue is single-weight all caps. */
+  --text-h2: 400 32px/1.04 var(--font-heading); /* Section headings. */
+  --text-h3: 400 25px/1.04 var(--font-heading); /* Subsections. */
+  --text-h4: 400 20px/1.04 var(--font-heading); /* Dialog titles, small headings. */
+  --text-h5: 400 16px/1.04 var(--font-heading); /* Card titles and buttons (button label 14px). */
+  --text-h6: 400 13px/1.04 var(--font-heading); /* Eyebrow headings; set uppercase. */
+  --text-body: 400 15px/1.55 var(--font-body); /* Default paragraph text. */
+  --text-body-sm: 400 14px/1.55 var(--font-body); /* Inputs, table cells, nav links, dialog body. */
+  --text-card-body: 400 13px/1.55 var(--font-body); /* Card copy at 80% opacity. */
+  --text-caption: 400 11px/1.55 var(--font-body); /* Figcaptions, tags and card meta. */
+  --text-kicker: 400 10px/1.55 var(--font-body); /* Card kicker; set uppercase in `color-accent`. */
+  --text-spirit-display: 400 32px/1.1 var(--font-spirit); /* Joe College: spirit and athletics headlines only. */
+  --text-spirit-script: 400 28px/1.2 var(--font-script); /* Milkshake: cursive for spirit and athletics merchandise only. */
+}
+.h1 {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.h2 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.h3 {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.h4 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.h5 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.h6 {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.kicker {
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+.spirit-display {
+  font-family: var(--font-spirit);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.spirit-script {
+  font-family: var(--font-script);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}

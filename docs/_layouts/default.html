@@ -7,6 +7,19 @@
       {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
     </title>
     <meta name="description" content="{{ site.description }}" />
+    <meta
+      property="og:title"
+      content="{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}"
+    />
+    <meta property="og:description" content="{{ site.description }}" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://sas-technology.github.io/meeting-assistant/assets/social-preview.png"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="{{ '/assets/meeting-assistant-128.png' | relative_url }}"
@@ -17,71 +30,166 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
     />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/sas/tokens.css' | relative_url }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/sas/bundle.css' | relative_url }}"
+    />
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
   </head>
   <body>
+    {%- assign cur = page.url | remove: ".html" -%} {%- if cur == "/index"
+    -%}{%- assign cur = "/" -%}{%- endif -%} {%- assign flat = "" | split: ""
+    -%} {%- for sec in site.data.nav -%}{%- for p in sec.pages -%}{%- assign
+    flat = flat | push: p -%}{%- endfor -%}{%- endfor -%} {%- assign is_home =
+    false -%}{%- if cur == "/" -%}{%- assign is_home = true -%}{%- endif -%}
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <div class="wrap top-row">
-        <a class="brand" href="{{ '/' | relative_url }}">
+    <div class="shell{% if is_home %} no-rail{% endif %}">
+      <header class="shell-header">
+        <button
+          class="btn btn-icon btn-secondary menu-toggle"
+          type="button"
+          aria-controls="docs-nav"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a class="shell-brand site-brand" href="{{ '/' | relative_url }}">
           <img
             src="{{ '/assets/meeting-assistant-128.png' | relative_url }}"
             alt=""
-            width="36"
-            height="36"
+            width="32"
+            height="32"
           />
           <span>Meeting Assistant</span>
         </a>
-        <nav aria-label="Docs">
+        <div class="header-tools">
+          <div class="search" role="search">
+            <svg
+              class="search-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              class="input input-search"
+              type="search"
+              id="docs-search"
+              placeholder="Search the docs"
+              aria-label="Search the docs"
+              aria-controls="docs-results"
+              autocomplete="off"
+              data-index="{{ '/search.json' | relative_url }}"
+            />
+            <button
+              class="search-clear"
+              type="button"
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+            <div class="result-box" id="docs-results" hidden>
+              <ul class="result-list" role="listbox" aria-label="Results"></ul>
+              <p class="result-empty" hidden>No pages match.</p>
+            </div>
+          </div>
           <a
-            href="{{ '/guide' | relative_url }}"
-            aria-current="{% if page.url contains '/guide' %}page{% else %}false{% endif %}"
-            >User guide</a
+            class="btn btn-secondary"
+            href="https://github.com/sas-technology/meeting-assistant"
+            >GitHub</a
           >
-          <a
-            href="{{ '/rules' | relative_url }}"
-            aria-current="{% if page.url contains '/rules' %}page{% else %}false{% endif %}"
-            >Rules</a
+        </div>
+      </header>
+      <aside class="sidebar" id="docs-nav">
+        <nav class="docs-nav" aria-label="Docs">
+          {%- for sec in site.data.nav %}
+          <p class="rail-title">{{ sec.section }}</p>
+          <div class="sidebar-nav">
+            {%- for p in sec.pages %}
+            <a
+              href="{{ p.url | relative_url }}"
+              aria-current="{% if p.url == cur %}page{% else %}false{% endif %}"
+              >{{ p.title }}</a
+            >
+            {%- endfor %}
+          </div>
+          {%- endfor %}
+        </nav>
+      </aside>
+      <main
+        id="main"
+        class="shell-main site-main{% if is_home %} home{% endif %}"
+      >
+        {%- if is_home %}
+        <article class="prose">{{ content }}</article>
+        {%- else %} {%- for sec in site.data.nav -%}{%- for p in sec.pages
+        -%}{%- if p.url == cur -%}{%- assign cur_sec = sec.section -%}{%- endif
+        -%}{%- endfor -%}{%- endfor %}
+        <p class="crumb">
+          <a href="{{ '/' | relative_url }}">Docs</a>{% if cur_sec %} / {{
+          cur_sec }}{% endif %}
+        </p>
+        <article class="card elev-sm prose">{{ content }}</article>
+        {%- endif %} {%- for p in flat -%}{%- if p.url == cur -%}{%- assign idx
+        = forloop.index0 -%}{%- endif -%}{%- endfor %} {%- if idx != nil %} {%-
+        assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 %}
+        <nav class="pager" aria-label="Previous and next page">
+          {%- if prev_i >= 0 %}{%- assign pp = flat[prev_i] %}
+          <a class="card elev-sm pager-prev" href="{{ pp.url | relative_url }}"
+            ><span class="card-meta">Previous</span
+            ><span class="card-title">{{ pp.title }}</span></a
           >
-          <a
-            href="{{ '/marketplace' | relative_url }}"
-            aria-current="{% if page.url contains '/marketplace' %}page{% else %}false{% endif %}"
-            >Setup</a
+          {%- endif %} {%- if next_i < flat.size %}{%- assign np = flat[next_i]
+          %}
+          <a class="card elev-sm pager-next" href="{{ np.url | relative_url }}"
+            ><span class="card-meta">Next</span
+            ><span class="card-title">{{ np.title }}</span></a
           >
-          <a
-            href="{{ '/development' | relative_url }}"
-            aria-current="{% if page.url contains '/development' %}page{% else %}false{% endif %}"
-            >Development</a
-          >
-          <a
-            href="{{ '/changelog' | relative_url }}"
-            aria-current="{% if page.url contains '/changelog' %}page{% else %}false{% endif %}"
-            >Changelog</a
-          >
-          <a
-            href="{{ '/privacy' | relative_url }}"
-            aria-current="{% if page.url contains '/privacy' %}page{% else %}false{% endif %}"
-            >Privacy</a
+          {%- endif %}
+        </nav>
+        {%- endif %}
+      </main>
+      {%- unless is_home %}
+      <aside class="rail" aria-label="On this page">
+        <p class="rail-title">On this page</p>
+        <nav class="toc" id="toc"></nav>
+      </aside>
+      {%- endunless %}
+      <footer class="shell-footer">
+        <p>Built by SAS Technology &amp; Innovation · MIT licence</p>
+        <nav aria-label="Site">
+          <a href="{{ '/privacy' | relative_url }}">Privacy policy</a>
+          <a href="{{ '/terms' | relative_url }}">Terms</a>
+          <a href="{{ '/support' | relative_url }}">Support</a>
+          <a href="{{ '/changelog' | relative_url }}">Changelog</a>
+          <a href="https://github.com/sas-technology/meeting-assistant"
+            >GitHub</a
           >
         </nav>
-      </div>
-    </header>
-    <main id="main" class="wrap{% if page.url == '/' %} home{% endif %}">
-      {% if page.url != '/' %}
-      <p class="crumb"><a href="{{ '/' | relative_url }}">Docs home</a></p>
-      {% endif %}
-      <article class="content">{{ content }}</article>
-    </main>
-    <footer class="foot">
-      <div class="wrap">
-        <p>
-          Built by SAS Technology &amp; Innovation.
-          <a href="{{ '/privacy' | relative_url }}">Privacy policy</a> ·
-          <a href="{{ '/terms' | relative_url }}">Terms</a> ·
-          <a href="{{ '/support' | relative_url }}">Support</a> ·
-          <a href="{{ '/changelog' | relative_url }}">Changelog</a>
-        </p>
-      </div>
-    </footer>
+      </footer>
+    </div>
+    <script src="{{ '/assets/js/docs.js' | relative_url }}" defer></script>
   </body>
 </html>

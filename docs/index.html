@@ -1,60 +1,63 @@
 ---
 ---
 
-<section class="hero">
+<section class="card surface-navy elev-md hero">
+  <span class="tag tag-yellow">SAS Technology &amp; Innovation</span>
   <h1>Meeting Assistant</h1>
   <p>
     A Google Calendar add-on from SAS Technology &amp; Innovation. It colours
     your events by category and gives every event a useful side panel, so you
     can see your day at a glance.
   </p>
-  <p>
-    <a class="btn" href="{{ '/guide' | relative_url }}">Read the user guide</a>
-    <a class="btn ghost" href="{{ '/privacy' | relative_url }}"
+  <p class="actions">
+    <a class="btn btn-primary" href="{{ '/guide' | relative_url }}"
+      >Read the user guide</a
+    >
+    <a class="btn btn-secondary" href="{{ '/privacy' | relative_url }}"
       >Privacy policy</a
     >
   </p>
 </section>
 
 <div class="grid">
-  <div class="card accent">
-    <p class="kicker">Colour-coding</p>
-    <h3>Eight categories, automatic</h3>
-    <p>
+  <div class="card frame-accent elev-sm">
+    <span class="tag tag-accent">Colour-coding</span>
+    <h3 class="card-title">Eight categories, automatic</h3>
+    <p class="card-body">
       New and changed events are coloured within minutes. Declined events fade
       to Graphite. Colours are personal: attendees never see them and no
       notifications are sent.
     </p>
   </div>
-  <div class="card accent">
-    <p class="kicker">Your day</p>
-    <h3>A dashboard, not a list</h3>
-    <p>
+  <div class="card surface-navy elev-sm">
+    <span class="tag tag-yellow">Your day</span>
+    <h3 class="card-title">A dashboard, not a list</h3>
+    <p class="card-body">
       Meetings, hours booked and back-to-backs, the meeting on now or next with
       a countdown, and a colour-coded agenda.
     </p>
   </div>
-  <div class="card accent">
-    <p class="kicker">Each event</p>
-    <h3>Everything in the side panel</h3>
-    <p>
+  <div class="card frame-accent-2 elev-sm">
+    <span class="tag tag-accent-2">Each event</span>
+    <h3 class="card-title">Everything in the side panel</h3>
+    <p class="card-body">
       Time and length, location, guest responses, clashes, a Join button, key
       attendees with recent email threads, and a category you can apply or
       reset.
     </p>
   </div>
-  <div class="card accent-2">
-    <p class="kicker">Campus access</p>
-    <h3>Visitor passes in one click</h3>
-    <p>
+  <div class="card surface-navy elev-sm">
+    <span class="tag tag-yellow">Campus access</span>
+    <h3 class="card-title">Visitor passes in one click</h3>
+    <p class="card-body">
       Add the Proxyclick guest to an event so visitors receive their pass. You
       still click Save.
     </p>
   </div>
-  <div class="card accent">
-    <p class="kicker">Your rules</p>
-    <h3>Neutral defaults, your own Sheet</h3>
-    <p>
+  <div class="card frame-accent elev-sm">
+    <span class="tag tag-accent">Your rules</span>
+    <h3 class="card-title">Neutral defaults, your own Sheet</h3>
+    <p class="card-body">
       Generic team-wide keywords to start. Each person can edit their own rules
       Sheet.
     </p>
@@ -63,35 +66,37 @@
 
 <h2>Documentation</h2>
 <div class="grid">
-  <a class="card" href="{{ '/guide' | relative_url }}">
-    <p class="kicker">Use it</p>
-    <h3>User guide</h3>
-    <p>The homepage, the event panel and the menu.</p>
+  <a class="card elev-sm" href="{{ '/guide' | relative_url }}">
+    <span class="tag tag-accent">Use it</span>
+    <h3 class="card-title">User guide</h3>
+    <p class="card-body">The homepage, the event panel and the menu.</p>
   </a>
-  <a class="card" href="{{ '/rules' | relative_url }}">
-    <p class="kicker">Tune it</p>
-    <h3>Rules and categories</h3>
-    <p>The categories, the default keywords and how to edit them.</p>
+  <a class="card elev-sm" href="{{ '/rules' | relative_url }}">
+    <span class="tag tag-accent-2">Tune it</span>
+    <h3 class="card-title">Rules and categories</h3>
+    <p class="card-body">
+      The categories, the default keywords and how to edit them.
+    </p>
   </a>
-  <a class="card" href="{{ '/marketplace' | relative_url }}">
-    <p class="kicker">Install it</p>
-    <h3>Marketplace and IT setup</h3>
-    <p>Publishing privately and installing for a group.</p>
+  <a class="card elev-sm" href="{{ '/marketplace' | relative_url }}">
+    <span class="tag tag-yellow">Install it</span>
+    <h3 class="card-title">Marketplace and IT setup</h3>
+    <p class="card-body">Publishing privately and installing for a group.</p>
   </a>
-  <a class="card" href="{{ '/development' | relative_url }}">
-    <p class="kicker">Build it</p>
-    <h3>Development</h3>
-    <p>Layout, tests, releases and the constraints we hit.</p>
+  <a class="card elev-sm" href="{{ '/development' | relative_url }}">
+    <span class="tag tag-accent">Build it</span>
+    <h3 class="card-title">Development</h3>
+    <p class="card-body">Layout, tests, releases and the constraints we hit.</p>
   </a>
-  <a class="card" href="{{ '/privacy' | relative_url }}">
-    <p class="kicker">Trust it</p>
-    <h3>Privacy policy</h3>
-    <p>What the add-on reads, stores and never does.</p>
+  <a class="card elev-sm" href="{{ '/privacy' | relative_url }}">
+    <span class="tag tag-accent-2">Trust it</span>
+    <h3 class="card-title">Privacy policy</h3>
+    <p class="card-body">What the add-on reads, stores and never does.</p>
   </a>
-  <a class="card" href="{{ '/changelog' | relative_url }}">
-    <p class="kicker">Follow it</p>
-    <h3>Changelog</h3>
-    <p>What changed in each version.</p>
+  <a class="card elev-sm" href="{{ '/changelog' | relative_url }}">
+    <span class="tag tag-yellow">Follow it</span>
+    <h3 class="card-title">Changelog</h3>
+    <p class="card-body">What changed in each version.</p>
   </a>
 </div>
 
@@ -99,5 +104,7 @@
   The add-on runs for its owner today. A private Google Workspace Marketplace
   listing is prepared and described in
   <a href="{{ '/marketplace' | relative_url }}">Marketplace and IT setup</a>; it
-  has not been published yet.
+  has not been published yet. The code is public on
+  <a href="https://github.com/sas-technology/meeting-assistant">GitHub</a> under
+  the MIT licence.
 </p>

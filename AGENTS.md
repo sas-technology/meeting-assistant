@@ -43,26 +43,14 @@ not a legal agreement.
 
 ## Branching
 
-Open pull requests against `main`. This repo has no `staging` branch: the
-owner retired it, so nothing goes through a release branch, and the
-organisation's gate lets a pull request into `main` through for that
-reason. Versioning is tag-based.
+Open pull requests against `main` from a branch named
+`bfawcett/<short-description>`. There is no `staging` branch. Each PR takes
+the next minor version (`npm run bump -- minor "what changed"`).
 
-## This repo (the kit)
+## This repo
 
-`components/<name>/` is the registry. A component is `component.json`
-(name, description, requires), `files/` (copied verbatim into an app by
-the CLI), `README.md` (usage) and `tests/` (run in this repo's CI - a
-component without passing tests is not in the registry, enforced by
-`tests/registry.test.js`). No two components may ship the same destination
-file. The CLI is the Rust program in `cli/` (`saskit`, no third-party
-crates): `cargo test` there replays snapshots of what the Node CLI it
-replaced printed (`cli/tests/golden`), and `tests/cli.test.js` runs it end
-to end. `cli/index.js` is that Node CLI, kept only until `saskit` ships as
-a ready-made binary. The kit's `npm test` builds the Rust CLI, so it needs
-Rust.
-
-When proposing a component, extract it from a working app (the source of
-every seed component is sas-hs-device-management), keep it generic, and
-note the origin in the README. Never put real student, staff or family
-data in component files or tests.
+Meeting Assistant is a public, MIT-licensed Google Calendar add-on. Read
+[`CLAUDE.md`](CLAUDE.md) for how it is built, tested and released, and the
+Apps Script limits it works within. Because the repo is public, everything in
+it can be read by anyone: synthetic data only, and no addresses, IDs or
+settings that belong in Script properties.

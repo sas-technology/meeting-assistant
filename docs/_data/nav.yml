@@ -1,0 +1,31 @@
+# Sidebar order. Previous and next links follow this order too.
+- section: Get started
+  pages:
+    - title: Overview
+      url: /
+    - title: Get started
+      url: /getting-started
+    - title: Support
+      url: /support
+- section: Use it
+  pages:
+    - title: User guide
+      url: /guide
+    - title: Rules and categories
+      url: /rules
+    - title: Store listing
+      url: /store-listing
+- section: Admin and IT
+  pages:
+    - title: Marketplace and IT setup
+      url: /marketplace
+    - title: Privacy policy
+      url: /privacy
+    - title: Terms of use
+      url: /terms
+- section: Develop
+  pages:
+    - title: Development
+      url: /development
+    - title: Changelog
+      url: /changelog
