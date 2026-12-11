@@ -3,8 +3,6 @@
 
 # Marketplace and IT setup
 
-[Docs home](./)
-
 The code is public, but the add-on itself is published as a **private** listing.
 Everything needed to publish Meeting Assistant as a **private** Google Workspace Marketplace app
 for the SAS domain, and to have IT install it for the T&I group or OU.
@@ -115,7 +113,7 @@ one. SAS already has a GCP project for this, so there is nothing to create.
    email and the add-on logo. Internal apps are limited to the SAS domain and, as far as we know,
    skip Google's public verification. **Confirm** this with Google's current policy, because the
    scopes below include restricted and sensitive ones.
-5. Add the scopes from `src/appsscript.json` in the repository in the repository. They must match the manifest exactly:
+5. Add the scopes from `src/appsscript.json` in the repository. They must match the manifest exactly:
 
 | Scope                                 | Why the add-on needs it                                                      |
 | ------------------------------------- | ---------------------------------------------------------------------------- |

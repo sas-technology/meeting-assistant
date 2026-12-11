@@ -39,3 +39,7 @@ defaults:
       path: support.md
     values:
       title: Support
+  - scope:
+      path: getting-started.md
+    values:
+      title: Get started

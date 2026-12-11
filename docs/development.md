@@ -3,8 +3,6 @@
 
 # Development
 
-[Docs home](./)
-
 Meeting Assistant is a Google Calendar add-on written in Apps Script (V8), built on the SAS apps
 kit layout. The source is public at
 [github.com/sas-technology/meeting-assistant](https://github.com/sas-technology/meeting-assistant)
@@ -22,7 +20,7 @@ under the MIT licence.
 | `src/appsscript.json` | Manifest: scopes, menu, icon                                                         |
 | `tests/`              | Node tests on the kit's `test-mocks` sandbox plus Calendar and CardService fakes     |
 | `marketplace/`        | Marketplace icons                                                                    |
-| `docs/`               | This site: Jekyll with a custom SAS layout (`_layouts/`, `assets/css/site.css`)      |
+| `docs/`               | This site: GitHub Pages (Jekyll) on the SAS design system; see "Docs site" below     |
 
 ## Day to day
 
@@ -81,3 +79,18 @@ request.
 Every change goes through a pull request from a branch. Run the tests and Prettier before
 committing, add a CHANGELOG entry through `npm run bump`, and fill in the pull request template. A
 human reviews every pull request.
+
+## Docs site
+
+The site is built by GitHub Pages from `docs/` on `main`, with no build step of our own.
+
+- **Look:** `assets/css/sas/` holds the SAS design system's `tokens.css` and component `bundle.css`,
+  copied from the design system. Don't edit them here; copy them again when the system changes.
+  `assets/css/site.css` is only page glue and uses tokens, never raw colours.
+- **Layout:** `_layouts/default.html` uses the design system's page shell: a header with search,
+  the section sidebar, the page, an "On this page" panel and previous and next links.
+- **Adding a page:** add the Markdown file with an empty front matter block, give it a title in
+  `_config.yml`, and add it to its section in `_data/nav.yml`. The sidebar, previous and next
+  links and search all follow that file.
+- **Search** and the "On this page" panel are built in the browser by `assets/js/docs.js` from
+  `search.json`, which Jekyll generates from every page in the nav.
