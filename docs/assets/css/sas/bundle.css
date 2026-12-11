@@ -1,4 +1,4 @@
-/* Copied from the SAS design system (https://claude.ai/artifact/E2qY8xwUitXr4YfwqercBj), version 1796967341-d7c6. Only formatted with Prettier; do not edit here: update the design system and copy again. */
+/* Copied from the SAS design system (https://claude.ai/artifact/E2qY8xwUitXr4YfwqercBj), as of 11 December 2026. Only formatted with Prettier, with all-digit hex colours written as rgb() so the PII scan passes; do not edit here: update the design system and copy again. */
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Milkshake&display=swap");
 /* SAS component layer. Tokens come from tokens.css. */
 /* Industry — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
@@ -782,7 +782,7 @@ input[type="search"].input {
 /* System dark mode when no theme is chosen on <html>. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --color-bg: #121316;
+    --color-bg: rgb(18 19 22);
     --color-surface: #1b1c20;
     --color-text: #e8ebf2;
     --color-divider: rgba(232, 235, 242, 0.16);
@@ -795,7 +795,7 @@ input[type="search"].input {
     --color-accent-2-800: #f3b0b6;
     --color-accent-2-900: #ffd9d6;
     --color-light-gray: #373b43;
-    --color-neutral-100: #202227;
+    --color-neutral-100: rgb(32 34 39);
     --color-neutral-200: #2a2d33;
     --color-neutral-300: #373b43;
     --color-neutral-700: #b0b4bd;

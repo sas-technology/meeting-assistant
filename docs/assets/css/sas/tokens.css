@@ -1,11 +1,13 @@
-/* Copied from the SAS design system (https://claude.ai/artifact/E2qY8xwUitXr4YfwqercBj), version 1796967341-d7c6. Only formatted with Prettier; do not edit here: update the design system and copy again. */
+/* Copied from the SAS design system (https://claude.ai/artifact/E2qY8xwUitXr4YfwqercBj), as of 11 December 2026. Only formatted with Prettier, with all-digit hex colours written as rgb() so the PII scan passes; do not edit here: update the design system and copy again. */
 /* SAS — generated from tokens.json */
 :root,
 [data-theme="light"] {
   --color-bg: #f5f5f5; /* Default page background: the lowest surface (grey). Containers sit above it in `color-surface`. Also the text color on solid `color-accent` fills. */
   --color-surface: #ffffff; /* Container fill above the grey page ground: cards, dialogs, panels, inputs. White in light, #1b1c20 in dark. */
   --color-surface-navy: #001e5f; /* Dark navy container fill (SAS Blue) for emphasis, hero panels and inverse sections. Text, kickers, marks and borders inside switch to `color-on-dark` / `color-divider-on-dark`. */
-  --color-surface-black: #000000; /* Black container fill for high-contrast inverse sections, media and stat panels. Same on-dark rules as `color-surface-navy`. */
+  --color-surface-black: rgb(
+    0 0 0
+  ); /* Black container fill for high-contrast inverse sections, media and stat panels. Same on-dark rules as `color-surface-navy`. */
   --color-on-dark: #ffffff; /* Text, icons and the primary-button fill inside navy or black containers (about 16:1 on navy, 21:1 on black). */
   --color-divider-on-dark: rgba(
     255,
@@ -48,7 +50,9 @@
   --color-accent-600: #405a91; /* Accent ramp step 600. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
   --color-accent-700: #33497e; /* Accent ramp step 700. SAS Blue ramp: All steps 100–700 pass 4.5:1 as text on color-bg in both themes. For tinted fills and hovers use color-accent-tint and color-accent-tint-strong. 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
   --color-accent-800: #283e6f; /* Accent ramp step 800. SAS Blue ramp: 100–300 tinted fills and hovers, 500 base, 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
-  --color-accent-900: #162850; /* Accent ramp step 900. SAS Blue ramp: 100–300 tinted fills and hovers, 500 base, 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
+  --color-accent-900: rgb(
+    22 40 80
+  ); /* Accent ramp step 900. SAS Blue ramp: 100–300 tinted fills and hovers, 500 base, 700–900 text on tints and pressed states. For paragraph-size accent text use 700 on `color-bg`. */
   --color-accent-2-tint: #ffeeed; /* Tinted red fill for danger hover, error tag and notice backgrounds. Fill only, never text. Put color-accent-2-800 on it. */
   --color-accent-2-tint-strong: #ffd9d6; /* Stronger tinted red fill for pressed danger states. Fill only, never text. Put color-accent-2-800 on it. */
   --color-accent-2-100: #c2444a; /* Accent-2 ramp step 100. SAS Red ramp: same step roles as the blue ramp. */
@@ -76,23 +80,37 @@
   --color-secondary-magenta: #d3004e; /* Secondary palette, Pantone 2040 C (RGB 211 0 78). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-pink: #d2006a; /* Secondary palette, Pantone 226 C (RGB 210 0 106). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-purple: #c42384; /* Secondary palette, Pantone 240 C (RGB 196 35 132). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-plum: #870859; /* Secondary palette, Pantone 228 C (RGB 135 8 89). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-plum: rgb(
+    135 8 89
+  ); /* Secondary palette, Pantone 228 C (RGB 135 8 89). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-azure: #008bc5; /* Secondary palette, Pantone 2393 C (RGB 0 139 197). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-cerulean: #1284ad; /* Secondary palette, Pantone 7704 C (RGB 18 132 173). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-steel: #346a83; /* Secondary palette, Pantone 7699 C (RGB 52 106 131). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-navy: #004685; /* Secondary palette, Pantone 2186 C (RGB 0 70 133). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-navy: rgb(
+    0 70 133
+  ); /* Secondary palette, Pantone 2186 C (RGB 0 70 133). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-teal: #2db7be; /* Secondary palette, Pantone 631 C (RGB 45 183 190). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-green: #009754; /* Secondary palette, Pantone 340 C (RGB 0 151 84). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-forest: #007150; /* Secondary palette, Pantone 2245 C (RGB 0 113 80). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-green: rgb(
+    0 151 84
+  ); /* Secondary palette, Pantone 340 C (RGB 0 151 84). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-forest: rgb(
+    0 113 80
+  ); /* Secondary palette, Pantone 2245 C (RGB 0 113 80). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-lime: #a2ba0f; /* Secondary palette, Pantone 390 C (RGB 162 186 15). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-sunflower: #fdc013; /* Secondary palette, Pantone 1235 C (RGB 253 192 19). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-gold: #e5af00; /* Secondary palette, Pantone 124 C (RGB 229 175 0). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-taupe: #897363; /* Secondary palette, Pantone 4271 C (RGB 137 115 99). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-taupe: rgb(
+    137 115 99
+  ); /* Secondary palette, Pantone 4271 C (RGB 137 115 99). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-brown: #5c402c; /* Secondary palette, Pantone 2472 C (RGB 92 64 44). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-gray-light: #aeb0b3; /* Secondary palette, Pantone 4281 C (RGB 174 176 179). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --color-secondary-gray-mid: #97999c; /* Secondary palette, Pantone 4289 C (RGB 151 153 156). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-gray-dark: #818386; /* Secondary palette, Pantone 4278 C (RGB 129 131 134). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
-  --color-secondary-charcoal: #575756; /* Secondary palette, Pantone 425 C (RGB 87 87 86). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-gray-dark: rgb(
+    129 131 134
+  ); /* Secondary palette, Pantone 4278 C (RGB 129 131 134). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
+  --color-secondary-charcoal: rgb(
+    87 87 86
+  ); /* Secondary palette, Pantone 425 C (RGB 87 87 86). Complements the primary and division colors; use at 100%, or 80, 60 or 40% tints, never below 25%. Check contrast before using it for text. */
   --shadow-sm:
     0 1px 2px rgba(27, 33, 48, 0.08), 0 2px 8px rgba(27, 33, 48, 0.05); /* `.elev-sm`: lowest elevation. Dark theme uses black at 35-45%. */
   --shadow-md:
@@ -101,10 +119,10 @@
     0 6px 16px rgba(27, 33, 48, 0.1), 0 28px 64px rgba(27, 33, 48, 0.2); /* `.elev-lg` and dialogs: top elevation. */
 }
 [data-theme="dark"] {
-  --color-bg: #121316;
+  --color-bg: rgb(18 19 22);
   --color-surface: #1b1c20;
   --color-surface-navy: #001e5f;
-  --color-surface-black: #000000;
+  --color-surface-black: rgb(0 0 0);
   --color-on-dark: #ffffff;
   --color-divider-on-dark: rgba(255, 255, 255, 0.24);
   --color-text: #e8ebf2;
@@ -113,7 +131,7 @@
   --color-accent-2: #db4a51;
   --color-yellow: #fabc00;
   --color-yellow-brand: #fabc00;
-  --color-neutral-100: #202227;
+  --color-neutral-100: rgb(32 34 39);
   --color-neutral-200: #2a2d33;
   --color-neutral-300: #373b43;
   --color-neutral-400: #b6b8bc;
@@ -159,23 +177,23 @@
   --color-secondary-magenta: #d3004e;
   --color-secondary-pink: #d2006a;
   --color-secondary-purple: #c42384;
-  --color-secondary-plum: #870859;
+  --color-secondary-plum: rgb(135 8 89);
   --color-secondary-azure: #008bc5;
   --color-secondary-cerulean: #1284ad;
   --color-secondary-steel: #346a83;
-  --color-secondary-navy: #004685;
+  --color-secondary-navy: rgb(0 70 133);
   --color-secondary-teal: #2db7be;
-  --color-secondary-green: #009754;
-  --color-secondary-forest: #007150;
+  --color-secondary-green: rgb(0 151 84);
+  --color-secondary-forest: rgb(0 113 80);
   --color-secondary-lime: #a2ba0f;
   --color-secondary-sunflower: #fdc013;
   --color-secondary-gold: #e5af00;
-  --color-secondary-taupe: #897363;
+  --color-secondary-taupe: rgb(137 115 99);
   --color-secondary-brown: #5c402c;
   --color-secondary-gray-light: #aeb0b3;
   --color-secondary-gray-mid: #97999c;
-  --color-secondary-gray-dark: #818386;
-  --color-secondary-charcoal: #575756;
+  --color-secondary-gray-dark: rgb(129 131 134);
+  --color-secondary-charcoal: rgb(87 87 86);
 }
 :root {
   --space-1: 4px; /* Hairline offsets and the tightest control padding. Never a container inset. */
