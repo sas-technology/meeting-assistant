@@ -31,11 +31,10 @@ own `CONTRIBUTING.md` says otherwise.
 
 - Keep PRs focused — one logical change per PR.
 - Fill in the PR template; link the issue it closes, if any.
-- Every required check must be green before merge: Org lint, Release
-  version check, Repo standards, PR metadata and All checks green, plus
-  this repo's own `test` workflow.
-- Review is welcome but not required: the org ruleset needs no approving
-  review, and review threads must be resolved before merge.
+- CI must pass before merge. Every required check must be green: Org lint,
+  Release version check, Repo standards, PR metadata and All checks green,
+  plus this repo's own `test` workflow.
+- At least one review approval is required (see the org ruleset on `main`).
 - Squash, rebase, or merge commits are all accepted; pick whichever keeps
   history readable for the change.
 
