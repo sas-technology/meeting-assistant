@@ -39,3 +39,7 @@ Then: Deploy → Test deployments → Install. In the add-on: ⋮ → Recolour e
     npm run check                     # org PII scan + page-delivery check
 
 The icon lives in My Drive (`meeting-assistant-96.png`, anyone with the link); `assets/` keeps the source.
+
+## Licence
+
+[MIT](LICENSE) © Singapore American School. The code is free to reuse; the SAS name and logo are not part of the licence.
