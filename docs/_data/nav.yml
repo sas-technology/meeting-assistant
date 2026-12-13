@@ -7,6 +7,8 @@
       url: /getting-started
     - title: Support
       url: /support
+    - title: Troubleshooting
+      url: /troubleshooting
 - section: Use it
   pages:
     - title: User guide
