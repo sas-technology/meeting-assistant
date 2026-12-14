@@ -25,6 +25,11 @@ const THEME = {
 const LOGO_URL =
   "https://lh3.googleusercontent.com/d/1pkne44ZjlroXNEL81-55xUCgN3ezCtaV";
 
+// SAS banner for the top of the homepage card (assets/cards/banner.png, 1200x300).
+// Cards can't load fonts or CSS, so the branding is baked into the image.
+const BANNER_URL =
+  "https://raw.githubusercontent.com/sas-technology/meeting-assistant/main/assets/cards/banner.png";
+
 const CAL_ID = "primary";
 
 /**

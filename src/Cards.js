@@ -55,6 +55,13 @@ function header_(title, subtitle) {
   return h;
 }
 
+/** The SAS banner as the first widget of a card (homepage). */
+function banner_() {
+  return CardService.newImage()
+    .setImageUrl(BANNER_URL)
+    .setAltText("Meeting Assistant, Singapore American School");
+}
+
 function params_(e) {
   return (
     (e && e.commonEventObject && e.commonEventObject.parameters) ||
@@ -101,6 +108,7 @@ function onHomepage() {
   } catch (err) {
     console.error("Today load failed", err);
   }
+  card.addSection(CardService.newCardSection().addWidget(banner_()));
   if (load) {
     card.addSection(buildGlanceSection_(load, Date.now()));
     const wx = buildWeatherSection_(Date.now());
