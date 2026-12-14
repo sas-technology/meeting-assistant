@@ -345,3 +345,221 @@
   font-weight: 400;
   letter-spacing: 0;
 }
+
+/* Kit tokens (sas-apps-script-kit components/tokens, #59), layered over the design-system ramps above: these values win. */
+:root {
+  --color-bg: #f3f5fa;
+  --color-surface: #ffffff;
+  --color-surface-navy: #001e5f;
+  --color-surface-black: #000;
+  --color-on-dark: #ffffff;
+  --color-divider-on-dark: rgba(255, 255, 255, 0.24);
+  --color-text: #1b2130;
+  --color-divider: rgba(27, 33, 48, 0.16);
+  --color-accent: #001e5f;
+  --color-accent-2: #ab162b;
+  --color-yellow: #fabc00;
+  --color-light-gray: #d6d4d3;
+  --color-neutral-100: #f3f5fa;
+  --color-neutral-200: #e6e8ec;
+  --color-neutral-300: #d1d4d8;
+  --color-neutral-700: #5a5b5f;
+  --color-neutral-800: #3f4144;
+  --color-neutral-900: #292a2d;
+  --color-accent-100: #eff6ff;
+  --color-accent-200: #d9e8ff;
+  --color-accent-800: #283e6f;
+  --color-accent-2-100: #ffeeed;
+  --color-accent-2-200: #ffd9d6;
+  --color-accent-2-800: #76161f;
+  --color-accent-2-900: #54040f;
+  /* Priority colours, validated as a set (distinct for colour-blind readers):
+     urgent, high, medium, low, none. Never the only cue: a priority is always
+     also written. */
+  --prio-urgent: #b3202e;
+  --prio-high: #b84a0c;
+  --prio-medium: #8a6700;
+  --prio-low: #2f6fb5;
+  --prio-none: rgb(102, 112, 133);
+  /* Data colours for weather readings: one hue per measurement, always
+     labelled as well. */
+  --wx-rain: #0b5cad;
+  --wx-temp-cool: #0b5cad;
+  --wx-temp-warm: #a35405;
+  --wx-temp-hot: #ab162b;
+  --wx-humidity: #0e7490;
+  --wx-wind: #4338ca;
+  --wx-dew: #0f766e;
+  --wx-wetbulb: #7c3aed;
+  --wx-neutral: rgb(71, 85, 105);
+  --color-text-muted: var(--color-neutral-700);
+  /* Control boundaries (inputs, outlined buttons, pick rows) need 3:1
+     against the surface; the hairline --color-divider is for containers. */
+  --color-border-control: #767a85;
+  --color-invalid: #ab162b;
+  color-scheme: light;
+  --font-heading: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Screens and web apps: DM Sans. Documents (print, PDF, Docs, Slides):
+     Proxima Nova. */
+  --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-document:
+    "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Spacing: shadcn's grid. One unit, and every step is a multiple of
+     it (Tailwind's --spacing). Paddings, gaps, margins and offsets are
+     these tokens and nothing inline, here or in any component's CSS. */
+  --spacing: 4px;
+  --space-0-5: calc(var(--spacing) * 0.5); /* 2px */
+  --space-1: calc(var(--spacing) * 1); /* 4px */
+  --space-1-5: calc(var(--spacing) * 1.5); /* 6px */
+  --space-2: calc(var(--spacing) * 2); /* 8px */
+  --space-2-5: calc(var(--spacing) * 2.5); /* 10px */
+  --space-3: calc(var(--spacing) * 3); /* 12px */
+  --space-4: calc(var(--spacing) * 4); /* 16px */
+  --space-5: calc(var(--spacing) * 5); /* 20px */
+  --space-6: calc(var(--spacing) * 6); /* 24px */
+  --space-8: calc(var(--spacing) * 8); /* 32px */
+  /* The page gutter: the one horizontal inset shared by the page header
+     and the content column, so their left edges line up. */
+  --gutter: var(--space-5);
+  --shadow-sm:
+    0 1px 2px rgba(27, 33, 48, 0.08), 0 2px 8px rgba(27, 33, 48, 0.05);
+  --shadow-md:
+    0 2px 6px rgba(27, 33, 48, 0.07), 0 10px 28px rgba(27, 33, 48, 0.1);
+  --shadow-lg:
+    0 6px 16px rgba(27, 33, 48, 0.1), 0 28px 64px rgba(27, 33, 48, 0.2);
+  /* Controls: 44px is the touch target. Every button, tab, menu item,
+     option and input is at least --touch, on every screen. */
+  --touch: 44px;
+  --page-max: 1440px;
+  /* Corners. Inputs are rounded; buttons, tags, chips, badges, pick rows
+     and search fields are pills; containers are rounded by size: sm for
+     toasts, notices and table wrappers, md for cards, frames, the nav,
+     menus and popovers, lg for dialogs. --radius-full is a true circle
+     (the switch thumb, an avatar, a count badge). The old steps stay as
+     aliases so apps that use them keep working. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --radius-full: 999px;
+  --radius-s: var(--radius-input);
+  --radius-m: var(--radius-pill);
+  --radius-l: var(--radius-md);
+  --radius-xl: var(--radius-lg);
+  /* Corner "+" crosses on cards, frames and dialogs: off (0px) by
+     default. Set e.g. 11px on a component or any ancestor. */
+  --corner-size: 0px;
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1); /* the iOS sheet curve */
+  /* The floor names stay (apps use them), on the spacing grid now: the
+     inset a container pads with, the gap between controls, labels and
+     items, and the hit region every control is at least. */
+  --floor-inset: var(--space-4);
+  --floor-gap: var(--space-2);
+  --floor-touch: 44px;
+  /* The block rhythm: the ONE gap between sibling blocks - cards,
+       containers, stat tiles - vertical and horizontal, everywhere. */
+  --gap: var(--space-4);
+  /* Fixed sizes, in px so a phone does not shrink them. The sidebar is
+     shadcn's (16rem, its 3rem icon rail, the 18rem drawer); the dialog is
+     (max-w-sm; the small one's max-w-xs; a wide max-w-2xl); the switch is
+     a 32 x 18.4px pill with a 16px thumb that travels 13px. The shell's
+     optional context rail is the kit's own 340px. */
+  --sidebar-w: 256px;
+  --sidebar-w-icon: 48px;
+  --sidebar-w-drawer: 288px;
+  --sidebar-w-rail: 340px;
+  /* The header row: the sidebar's brand and the page header are the same
+     height (a 44px control, 16px above and below, and the header's rule). */
+  --header-h: calc(var(--touch) + 2 * var(--space-4) + 1px);
+  --dialog-w: 384px;
+  --dialog-w-sm: 320px;
+  --dialog-w-lg: 672px;
+  --switch-w: 32px;
+  --switch-h: 18.4px;
+  --switch-thumb: 16px;
+  --switch-travel: 13px;
+  /* Fluid type scale: dense pages (tables, tiles, cards) stay readable
+     at laptop width and grow with the viewport. Tables take base for
+     cells and xs for headers. TVs override at 1800px and up. */
+  --font-size-xs: clamp(11.5px, 0.72vw, 15px);
+  --font-size-sm: clamp(12.5px, 0.78vw, 16px);
+  --font-size-base: clamp(13px, 0.85vw, 18px);
+  --font-size-md: clamp(14px, 0.92vw, 20px);
+  --font-size-lg: clamp(16px, 1.1vw, 24px);
+  --font-size-xl: clamp(20px, 1.5vw, 30px);
+  --font-size-2xl: clamp(28px, 2.2vw, 40px);
+}
+
+/* Wall-mounted TVs keep the larger sizes (the top of each clamp). */
+@media (min-width: 1800px) {
+  :root {
+    --font-size-xs: 15px;
+    --font-size-sm: 16px;
+    --font-size-base: 18px;
+    --font-size-md: 20px;
+    --font-size-lg: 24px;
+    --font-size-xl: 30px;
+    --font-size-2xl: 40px;
+  }
+}
+/* Phone tier: inside this query the spacing steps, the floors and the
+   rhythm step down so a phone shows data, not padding. Controls do not
+   shrink: 44px is the target on every screen, above WCAG 2.2 AA's 24px. */
+@media (max-width: 760px) {
+  :root {
+    --space-2: calc(var(--spacing) * 1); /* 4px */
+    --space-3: calc(var(--spacing) * 2); /* 8px */
+    --space-4: calc(var(--spacing) * 3); /* 12px */
+    --floor-gap: var(--space-1);
+    --gap: var(--space-3);
+    --gutter: calc(var(--spacing) * 3); /* 12px */
+  }
+}
+/* Dark theme: the same tokens with navy-derived dark values (owner
+     instruction; the light values above stay the default). A page opts in
+     by setting data-theme="dark" on <html> from the stored choice or the
+     system setting, before first paint. */
+[data-theme="dark"] {
+  --color-bg: #0e1526;
+  --color-surface: #151f36;
+  --color-text: #e8ebf2;
+  --color-divider: rgba(232, 235, 242, 0.16);
+  --color-accent: #8fb0e3;
+  --color-accent-100: #1c2c4d;
+  --color-accent-200: #2c4470;
+  --color-accent-800: #d9e8ff;
+  --color-accent-2: #cf3347;
+  --color-border-control: #7a87a3;
+  --color-invalid: #f3b0b6;
+  color-scheme: dark;
+  --color-accent-2-100: #3a1218;
+  --color-accent-2-200: #4d1a20;
+  --color-accent-2-800: #f3b0b6;
+  --color-accent-2-900: #ffd9d6;
+  --color-light-gray: #333f5e;
+  --color-neutral-100: #1d2740;
+  --color-neutral-200: #26324e;
+  --color-neutral-300: #333f5e;
+  --color-neutral-700: #aab3c5;
+  --color-neutral-800: #c6cddb;
+  --color-neutral-900: #e2e6ee;
+  --prio-urgent: #ff6b7a;
+  --prio-high: #ff9a5c;
+  --prio-medium: #f0cf3a;
+  --prio-low: #7fb2f0;
+  --prio-none: #8d97ab;
+  --wx-rain: #7fb2f0;
+  --wx-temp-cool: #7fb2f0;
+  --wx-temp-warm: #ffb066;
+  --wx-temp-hot: #ff8f9c;
+  --wx-humidity: #5fd0e8;
+  --wx-wind: #a5a0ff;
+  --wx-dew: #5fd6c4;
+  --wx-wetbulb: #c4a4ff;
+  --wx-neutral: #aab3c5;
+  --color-text-muted: var(--color-neutral-700);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 6px 16px rgba(0, 0, 0, 0.45), 0 28px 64px rgba(0, 0, 0, 0.6);
+}
