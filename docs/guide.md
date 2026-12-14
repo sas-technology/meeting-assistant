@@ -3,8 +3,6 @@
 
 # User guide
 
-[Docs home](./)
-
 Open Google Calendar and click the Meeting Assistant icon in the right-hand side panel.
 
 ## Homepage

@@ -38,4 +38,9 @@ Then: Deploy → Test deployments → Install. In the add-on: ⋮ → Recolour e
     npm run release                   # test, push, save a numbered Apps Script version
     npm run check                     # org PII scan + page-delivery check
 
+`assets/social-preview-1280x640.png` is the GitHub social preview (Settings › Social preview) and the docs site's share image.
 The icon lives in My Drive (`meeting-assistant-96.png`, anyone with the link); `assets/` keeps the source.
+
+## Licence
+
+[MIT](LICENSE) © Singapore American School. The code is free to reuse; the SAS name and logo are not part of the licence.

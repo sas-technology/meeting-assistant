@@ -3,8 +3,6 @@
 
 # Rules and categories
 
-[Docs home](./)
-
 ## Default categories
 
 | Category           | Google colour |
