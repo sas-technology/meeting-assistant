@@ -16,6 +16,7 @@ School.
 | You want different keywords               | Open **⋮, Rules sheet** and edit your own rules                                                  |
 | The Campus access card says it is not set | The visitor-pass address has not been set up yet. Contact T&I                                    |
 
+Longer fixes, such as the calendar permission error, are on the [Troubleshooting](troubleshooting) page.
 The [user guide](guide) explains each part of the add-on, and
 [Rules and categories](rules) covers the keywords.
 

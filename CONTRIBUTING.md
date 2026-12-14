@@ -17,8 +17,7 @@ own `CONTRIBUTING.md` says otherwise.
 - Name branches descriptively, e.g. `<github-username>/<short-description>`
   or `fix/<short-description>`.
 - Don't push directly to the default branch — every change goes
-  through a pull request (see [`github-rulesets/`](./github-rulesets/)
-  for the org's branch rules).
+  through a pull request (the org ruleset on `main` enforces this).
 
 ## Commits
 
@@ -32,10 +31,10 @@ own `CONTRIBUTING.md` says otherwise.
 
 - Keep PRs focused — one logical change per PR.
 - Fill in the PR template; link the issue it closes, if any.
-- CI must pass (see the org's [reusable lint
-  workflow](./.github/workflows/reusable-lint.yml)) before merge.
-- At least one review approval is required (see the org ruleset in
-  [`github-rulesets/org-wide-main-protection.json`](./github-rulesets/org-wide-main-protection.json)).
+- CI must pass before merge. Every required check must be green: Org lint,
+  Release version check, Repo standards, PR metadata and All checks green,
+  plus this repo's own `test` workflow.
+- At least one review approval is required (see the org ruleset on `main`).
 - Squash, rebase, or merge commits are all accepted; pick whichever keeps
   history readable for the change.
 
@@ -64,5 +63,10 @@ changes before opening the PR.
 
 Never commit real student, staff, or family data (names, emails,
 grades, attendance, health info, etc.) into a repository, even a
-private one, even in a test fixture. Use synthetic/fake data for
+private one, even in a test fixture. This repository is public. Use synthetic/fake data for
 examples and tests.
+
+## Licence
+
+By contributing, you agree that your contribution is licensed under the
+[MIT licence](LICENSE).
